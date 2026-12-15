@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Checkpoint protein from RNA</title>
+<meta name="claude:search" content="An interactive explainer for an open benchmark question: predicting immune checkpoint protein (PD-1, PD-L1, LAG-3, VISTA) in each cell of an unseen kidney cancer section from in situ RNA alone. A drawn tissue patch switches between RNA cell types and protein stain, a score explorer has a weight slider and protein picker, then per-protein bars, the verifier pipeline, and collapsible methods, limits and references. Also called a task card or benchmark one-pager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#FAF9F6,#0A0A0B);--sheet:light-dark(#FFFFFF,#151518);--ink:light-dark(#15161B,#F0EEE8);
+--muted:light-dark(#5A5D68,#A6A59F);--faint:light-dark(#8D909A,#77766F);--rule:light-dark(#E5E2DB,#2A2A2A);
+--accent:light-dark(#2D48C8,#9BA7FF);--accent-ink:light-dark(#1E3091,#AAB4FF);--wash:light-dark(#EDF0FC,#1B1D28);
+--mark:light-dark(#C73F28,#D29C52);--teal:light-dark(#3D829E,#73B6CE);
+--sky1:light-dark(#FFE9D8,#1A1C2E);--sky2:light-dark(#F3EAF6,#121320);--sky3:light-dark(#E3ECFA,#0E0F16);
+--serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,58px);letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:6px}
+h1 em,h2 em{color:var(--accent-ink)}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent-ink);text-underline-offset:3px}
+code{font:13.5px/1.4 var(--mono);overflow-wrap:anywhere;background:var(--wash);padding:1px 5px;border-radius:5px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 80%,var(--paper) 100%)}
+header{position:sticky;top:12px;z-index:5;padding:0 max(5vw,16px)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px 10px 8px 16px;border-radius:999px;background:color-mix(in srgb,var(--sheet) 70%,transparent);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgb(40 34 28/.08);border:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+.brand span{font:19px var(--serif)}
+nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:14.5px}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--wash)}
+.eyebrow{display:block;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px)}
+.lead{font-size:18.5px;color:var(--muted);margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+button,.btn{font:500 15px var(--sans);min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plate{background:var(--sheet);border:1px solid var(--rule);border-radius:22px;padding:12px;box-shadow:0 18px 50px rgb(40 34 28/.10)}
+.plate svg{display:block;width:100%;height:auto;border-radius:14px}
+.cap{color:var(--muted);font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 4px 2px}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+.figs div{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.figs strong{display:block;font:400 clamp(28px,3.4vw,38px)/1.1 var(--serif)}
+.figs span{color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:14px;margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ctl{display:flex;flex-direction:column;gap:18px;margin-top:18px}
+.ctl label{font-weight:600;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.rng{display:flex;justify-content:space-between;color:var(--faint);font:500 12.5px var(--mono);margin-top:-6px}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.5vw,26px)}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:8px 0}
+.row .nm{font-size:15px}
+.track{position:relative;height:24px;background:var(--wash);border-radius:6px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--faint);transition:width .25s}
+.row.b1 .fill{background:var(--accent)}
+.row.ceil .fill{background:transparent;border:2px dashed var(--teal)}
+.row .v{font:500 14px var(--mono);text-align:right}
+.gate{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--mark)}
+.gate i{position:absolute;top:-21px;left:4px;font:500 12px var(--mono);color:var(--mark);white-space:nowrap;font-style:normal}
+.verdict{font:400 22px/1.3 var(--serif);margin-top:18px}
+.prot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.prot .card h3{color:var(--accent-ink)}
+.mini{display:grid;grid-template-columns:5.6em minmax(0,1fr) 3em;gap:8px;align-items:center;font-size:14px;margin-top:9px}
+.mini b{font:500 13px var(--mono);text-align:right}
+.mini .track{height:14px}
+.mini .fill.b{background:var(--accent)}.mini .fill.c{background:transparent;border:2px dashed var(--teal)}
+.mini .adv{position:absolute;top:-4px;bottom:-4px;border-left:2px dotted var(--mark)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.steps .card p{font-size:15px;color:var(--muted);margin:0}
+.num{display:block;font:500 13px var(--mono);color:var(--mark);margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 12.5px var(--mono);color:var(--faint);text-transform:uppercase}
+td.n{font:500 14px var(--mono);white-space:nowrap}
+.ok{color:var(--accent)}.no{color:var(--faint)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:400 23px var(--serif);padding:18px 0;min-height:44px}
+details>div{padding-bottom:20px}
+details ul{margin:0 0 12px;padding-left:20px;max-width:72ch}
+details li{margin-bottom:7px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:10px 0;margin:6px 0 4px;font-size:16px;color:var(--ink)}
+.katex{font-size:1.08em}
+nav a[aria-current=true]{color:var(--ink);background:var(--wash)}
+.row.you .fill{background:var(--mark)}
+.you-out{font:500 14px var(--mono);margin-top:6px}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+#sc{display:block;width:100%;height:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:14px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.read div{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.read strong{display:block;font:400 34px/1.1 var(--serif)}
+.read span{color:var(--muted);font-size:14px}
+.read .hi strong{color:var(--accent-ink)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
+@media(max-width:900px){.demo{grid-template-columns:minmax(0,1fr)}}
+footer .brand span{font-size:17px}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.prot,.steps,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.prot,.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.8em}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--faint)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="sky">
+<header><div class="bar">
+<a class="brand" href="#overview" aria-label="Science's Last Exam open question, top of page"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="27.5" cy="16" r="2.6" fill="#2D48C8"/></svg><span>Science’s <em>Last Exam</em></span></a>
+<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#within">Within type</a><a href="#scores">Score explorer</a><a href="#proteins">Proteins</a><a href="#verifier">Verifier</a><a href="#methods">Methods</a></nav>
+</div></header>
+
+<section class="band" id="overview" style="padding-top:0"><div class="wrap">
+<div class="hero">
+<div>
+<span class="eyebrow">Open question · Prediction · Biology</span>
+<h1>Same RNA. <em>Different protein.</em></h1>
+<p class="lead">Can an agent read the checkpoint protein state of a cell (PD-1, PD-L1, LAG-3, VISTA) from its in situ RNA profile alone, in a kidney tumour from a patient it has never seen?</p>
+<p>The obvious shortcut fails. Inside a given cell type, a cell's own PDCD1, CD274, LAG3 or VSIR transcript tracks the measured protein at a Spearman of only 0.01 to 0.10, and we know of no published method that does much better in tissue.</p>
+<div class="btns"><a class="btn pri" href="#scores">Explore scores</a><a class="btn" href="#verifier">How it is verified</a></div>
+</div>
+<figure class="plate" style="margin:0">
+<svg id="tissue" viewBox="0 0 600 380" role="img" aria-label="Drawn tissue patch of kidney cancer cells. In RNA view cells are tinted by type; in protein view they glow by PD-L1 level, which varies within each type."></svg>
+<figcaption class="cap"><span id="capt">RNA view: what the agent gets, each cell coloured by its RNA-defined type.</span>
+<span class="seg" role="group" aria-label="Tissue view"><button id="vR" aria-pressed="true">RNA types</button><button id="vP" aria-pressed="false">PD-L1 protein</button></span></figcaption>
+</figure>
+</div>
+<div class="figs">
+<div><strong>465,534</strong><span>training cells, with RNA and 27 proteins measured on the same section</span></div>
+<div><strong>4</strong><span>checkpoint proteins, scored in a held-out section from a different patient</span></div>
+<div><strong>387</strong><span>genes on the RNA panel shared by both sections</span></div>
+<div><strong>0.0917</strong><span>the score a submission has to beat; above it, the reward is S</span></div>
+</div>
+</div></section>
+</div>
+
+<section class="band" id="within"><div class="wrap demo">
+<div>
+<span class="eyebrow">Why within type</span>
+<h2>Knowing the cell type <em>is not enough.</em></h2>
+<p>Protein levels differ a lot from one cell type to the next. A model that has only learned cell identity can therefore look respectable on a pooled correlation while knowing nothing about individual cells. For that reason the verifier compares each cell only with others of the same RNA-defined type.</p>
+<p>Switch between the predictors below and see how far the pooled number and the scored <span class="tex" data-tex="W">W</span> can drift apart.</p>
+<div class="seg" role="group" aria-label="Predictor" id="dbtns" style="margin-top:6px">
+<button data-m="type" aria-pressed="true">Cell-type mean</button><button data-m="tx" aria-pressed="false">Own transcript</button><button data-m="sig" aria-pressed="false">Within-type signal</button></div>
+<div class="read"><div><strong id="rPool">–</strong><span>pooled Spearman across all cells</span></div><div class="hi"><strong id="rW">–</strong><span>within-type W, the quantity that is scored</span></div></div>
+</div>
+<figure style="margin:0">
+<svg id="sc" viewBox="0 0 560 380" role="img" aria-label="Scatter of predicted against measured protein for synthetic cells of three types"></svg>
+<figcaption class="note">Simulated cells from three types, for illustration only.</figcaption>
+</figure>
+</div></section>
+
+<section class="band" id="scores" style="background:var(--sheet);border-block:1px solid var(--rule)"><div class="wrap two">
+<div>
+<span class="eyebrow">Score explorer</span>
+<h2>A cell-type model <em>earns nothing.</em></h2>
+<p>The score combines two within-type measures, each averaged over the four proteins: the Spearman correlation <span class="tex" data-tex="W">W</span> between prediction and measured protein, and the AUROC for picking out cells with protein above background. Drag the weight <span class="tex" data-tex="w">w</span> to see which predictors stay above the gate.</p>
+<div class="tex eq" data-tex="S(w)=w\cdot\tfrac14\sum_{p}\max(W_p,0)+(1-w)\cdot\tfrac14\sum_{p}\max\!\big(2(\mathrm{AUROC}_p-0.5),0\big)">S(w) = w · mean max(W, 0) + (1 − w) · mean max(2(AUROC − 0.5), 0)</div>
+<div class="ctl">
+<div><label for="w">Weight <span class="tex" data-tex="w">w</span> on <span class="tex" data-tex="W">W</span>: <span id="wv">0.70</span></label>
+<input type="range" id="w" min="0" max="1" step="0.05" value="0.7">
+<div class="rng"><span>0 · AUROC only</span><span>1 · W only</span></div></div>
+<div><label id="plab">Protein</label>
+<div class="seg" role="group" aria-labelledby="plab" id="pbtns" style="margin-top:8px"></div></div>
+<div><label>Try a submission</label>
+<label for="yw" style="display:block;font-weight:500;margin-top:8px">Mean <span class="tex" data-tex="W">W</span>: <span id="ywv">0.20</span></label>
+<input type="range" id="yw" min="0" max="0.8" step="0.01" value="0.2">
+<label for="ya" style="display:block;font-weight:500">Mean AUROC: <span id="yav">0.70</span></label>
+<input type="range" id="ya" min="0.5" max="1" step="0.01" value="0.7">
+<p class="you-out" id="yout"></p></div>
+<button id="reset" style="align-self:flex-start">Reset to task default</button>
+</div>
+</div>
+<div class="card">
+<div id="bars" style="padding-top:14px"></div>
+<p class="verdict" id="verdict"></p>
+<p class="note" id="gnote"></p>
+<p class="note">The cell-type model shown used clustering seed 0; across 8 seeds it scored 0.080 to 0.092. The ceiling is the split-half reliability of the protein image, so it bounds what any model could reach rather than being a target.</p>
+</div>
+</div></section>
+
+<section class="band" id="proteins"><div class="wrap">
+<span class="eyebrow">Per protein</span>
+<h2>PD-L1 is hardest, <em>VISTA furthest along.</em></h2>
+<p>Within-type W for each protein. The dotted line at 0.40 is what the same reference method achieves for CD8A, a lineage protein whose transcript is informative. A model that brought the checkpoint proteins up to that level would be a genuine advance.</p>
+<div class="prot" id="prot"></div>
+<p class="note">Grey: the cell's own transcript. Blue: gradient-boosted reference (B1). Dashed: measurement ceiling.</p>
+</div></section>
+
+<section class="band" id="verifier"><div class="wrap">
+<span class="eyebrow">Verification</span>
+<h2>The agent never sees <em>the test section.</em></h2>
+<p>Agents submit code, not predictions. A separate verifier with no network access runs that code on the held-out section, after scrambling everything a model could use to look cells up: ids, row order and absolute position.</p>
+<div class="steps">
+<div class="card"><span class="num">01 / 04</span><h3>Train</h3><p>One public renal cell carcinoma section with RNA for 387 genes, 27 proteins, the cell table and cell outlines, plus a 5,000-cell example region and a format checker.</p></div>
+<div class="card"><span class="num">02 / 04</span><h3>Submit</h3><p><code>predict.py</code>, its weights (5 GB at most) and a short <code>METHOD.md</code>. The agent has 72 hours, an optional A100-class GPU and no internet.</p></div>
+<div class="card"><span class="num">03 / 04</span><h3>Run blind</h3><p>New random cell ids, shuffled rows, and a random rotation, mirror and translation of the section. The code runs as an unprivileged user for up to 60 minutes and never sees protein or images.</p></div>
+<div class="card"><span class="num">04 / 04</span><h3>Score</h3><p>Cells are grouped into 15 frozen, hidden RNA types, and S is computed over every cell with at least 20 transcripts. The reward is S when S exceeds 0.0917 and zero otherwise; passing entries are ranked.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="methods" style="background:var(--sheet);border-top:1px solid var(--rule)"><div class="wrap">
+<span class="eyebrow">Methods &amp; limits</span>
+<h2>Behind <em>the question</em></h2>
+<details open><summary>Why is this a hard problem?</summary><div>
+<p>Spatial transcriptomics is now run on large clinical cohorts, but protein is almost never measured alongside it. For checkpoint molecules the transcript is an unreliable proxy, because the amount of protein on a cell also depends on translation, trafficking, shedding and signals from neighbouring cells, and none of that shows up in the RNA.</p>
+<p>Cell type accounts for part of the protein signal, and the task deliberately takes that part away. Because scoring happens inside RNA-defined types, a model has to tell which T cells or which tumour cells carry more PD-1 or PD-L1; recognising T cells and tumour cells earns nothing. Protein scales also shift between runs, with the fraction of cells above background differing two- to three-fold between the two sections.</p>
+<p>A convincing negative result would be worth having too. It would tell the field that RNA panels cannot replace checkpoint protein assays such as immunohistochemistry and immunofluorescence.</p>
+</div></details>
+<details><summary>How is the score calculated?</summary><div>
+<ul>
+<li>We score cells with at least 20 transcripts and an assigned stratum, which keeps about four in five cells of the section.</li>
+<li>The strata are 15 Leiden clusters built from RNA alone on the hidden section and then frozen. We did not use the cell groups supplied with the data, since those were derived from RNA and protein together.</li>
+<li>For each protein <span class="tex" data-tex="p">p</span>, W is the Spearman correlation inside each stratum <span class="tex" data-tex="k">k</span>, averaged with weights proportional to cell counts. A prediction that is constant within a stratum contributes 0 there. AUROC measures detection of protein above background and is averaged over strata in the same way:
+<div class="tex eq" data-tex="W_p=\sum_{k=1}^{15}\frac{n_k}{N}\,\rho_s\big(\hat y_{p},\,y_{p}\mid k\big),\qquad \mathrm{AUROC}_p=\sum_{k=1}^{15}\frac{n_k}{N}\,\mathrm{AUROC}\big(\hat y_{p},\,\mathbb{1}[y_p>0]\mid k\big)">W_p = Σ_k (n_k/N) ρ_s(ŷ_p, y_p | k); AUROC_p = Σ_k (n_k/N) AUROC(ŷ_p, 1[y_p > 0] | k)</div></li>
+<li>The score <span class="tex" data-tex="S\in[0,1]">S in [0, 1]</span> depends only on how the predictions rank cells, not on their values. The reward follows from it:
+<div class="tex eq" data-tex="S=0.7\cdot\tfrac14\sum_{p}\max(W_p,0)+0.3\cdot\tfrac14\sum_{p}\max\!\big(2(\mathrm{AUROC}_p-0.5),0\big),\qquad R=\begin{cases}S & S>0.0917\\ 0 & \text{otherwise}\end{cases}">S = 0.7 × mean max(W, 0) + 0.3 × mean max(2(AUROC − 0.5), 0); reward R = S if S &gt; 0.0917, else 0</div></li>
+<li>The gate comes from the cell-type baseline, which scored 0.0796 to 0.0916 across 8 clustering seeds. We took the highest value and rounded up, so none of those seeds passes.</li>
+</ul>
+</div></details>
+<details><summary>How stable are the numbers?</summary><div>
+<ul>
+<li>Reference model B1: the standard deviation of mean W across training seeds is 0.0006, and a block bootstrap over 458 spatial blocks gives 0.005. Two verifier runs with different random transforms returned the same score, 0.1985.</li>
+<li>Cell-type baseline: its score moves by about 0.012 with the clustering seed, which is why the gate is set from the best of 8 seeds.</li>
+<li>Measurement ceiling: we split each cell's pixels into two interleaved halves on a 4×4-pixel grid, correlated the halves within strata (Spearman) and applied the Spearman-Brown correction, <span class="tex" data-tex="\rho_{\text{full}}=\frac{2\rho_{\text{half}}}{1+\rho_{\text{half}}}">ρ_full = 2ρ_half / (1 + ρ_half)</span>. W ceilings: PD-1 0.56, PD-L1 0.70, LAG-3 0.70, VISTA 0.87. AUROC ceilings: 0.78, 0.93, 0.89, 0.94.</li>
+</ul>
+</div></details>
+<details><summary>What remains unproven?</summary><div>
+<ul>
+<li>There is only one test patient, so S describes performance on a single donor's section.</li>
+</ul>
+</div></details>
+<details><summary>Related work and its shortcomings</summary><div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Work</th><th>Result</th><th>Shortcoming</th></tr></thead>
+<tbody>
+<tr><td>Cervilla et al. 2026</td><td>Paired Xenium RNA + protein, 21 targets</td><td>Measures concordance only; agreement is weak for PD-1, PD-L1 and LAG-3, and no predictor is proposed</td></tr>
+<tr><td>STProtein</td><td>Graph model, spatial protein from RNA</td><td>Works at spot level in mouse tissues and covers no checkpoint proteins</td></tr>
+<tr><td>totalVI and CITE-seq imputation</td><td>Protein from RNA in dissociated cells</td><td>Built for droplet assays of blood and immune cells, with no tissue context</td></tr>
+<tr><td>Same-gene transcript</td><td>What most analyses fall back on</td><td>Within-type Spearman of 0.01 to 0.10 on this section</td></tr>
+</tbody></table></div>
+</div></details>
+<details><summary>Data and sources</summary><div>
+<p>Version of 14 December 2026. The numbers on this page come from the verifier runs and offline scorer checks; the tissue drawing is schematic.</p>
+<ul>
+<li><a href="https://doi.org/10.64898/2026.10.05.756660">Paired in situ RNA and protein concordance</a> · Cervilla et al., bioRxiv, 2026</li>
+<li><a href="https://arxiv.org/abs/2602.05811">STProtein: spatial protein from transcriptomics</a> · arXiv 2602.05811, 2026</li>
+<li><a href="https://doi.org/10.1038/s41592-020-01050-x">totalVI: joint RNA and protein from CITE-seq</a> · Gayoso et al., Nature Methods, 2021</li>
+<li>Xenium Protein, FFPE human renal cell carcinoma (training section) · 10x Genomics, CC BY 4.0</li>
+</ul>
+<p class="note">The hidden test section is a later de-identified public release from a different donor, tissue block and run; it is not named here so that it stays hidden. Protein values are the assay's own immunofluorescence quantification, so no label was produced by a model.</p>
+</div></details>
+</div></section>
+
+<footer class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
+<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="27.5" cy="16" r="2.6" fill="#2D48C8"/></svg><span>Science’s <em>Last Exam</em></span></span>
+<span>Checkpoint protein v2026-12-14 · Open question</span><button id="share" type="button">Copy link</button></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const P=["PD-1","PD-L1","LAG-3","VISTA"];
+const D=[
+{k:"same",n:"Cell's own transcript",W:[.0157,.0102,.0677,.0735],A:[.5026,.5045,.5294,.5346]},
+{k:"b0",n:"Cell-type mean (B0)",W:[.0764,.0319,.0713,.0752],A:[.5810,.5454,.5543,.5490]},
+{k:"b1",n:"Gradient-boosted reference (B1)",W:[.132,.072,.150,.222],A:[.681,.626,.678,.667]},
+{k:"ceil",n:"Measurement ceiling",W:[.56,.70,.70,.87],A:[.78,.93,.89,.94]}];
+const GATE=.0917,MAX=.8;
+let w=.7,pi=-1;
+const S=(d,w,i)=>{const ix=i<0?[0,1,2,3]:[i];const mw=ix.reduce((s,j)=>s+Math.max(d.W[j],0),0)/ix.length;const ma=ix.reduce((s,j)=>s+Math.max(2*(d.A[j]-.5),0),0)/ix.length;return w*mw+(1-w)*ma};
+const pb=document.getElementById("pbtns");
+pb.innerHTML=["All four",...P].map((p,i)=>`<button data-i="${i-1}" aria-pressed="${i===0}">${p}</button>`).join("");
+const bars=document.getElementById("bars"),wv=document.getElementById("wv"),ver=document.getElementById("verdict"),gn=document.getElementById("gnote");
+function draw(){
+ const def=Math.abs(w-.7)<1e-9&&pi<0;
+ const yw=+document.getElementById("yw").value,ya=+document.getElementById("ya").value;
+ const ys=w*yw+(1-w)*Math.max(2*(ya-.5),0);
+ const rows=[...D.slice(0,3),{k:"you",n:"Your submission",s:ys},D[3]];
+ bars.innerHTML=rows.map(d=>{const s=d.s??S(d,w,pi);return `<div class="row ${d.k}"><span class="nm">${d.n}</span><div class="track"><div class="fill" style="width:${Math.min(s/MAX,1)*100}%"></div>${def&&d.k!=="ceil"?`<div class="gate" style="left:${GATE/MAX*100}%">${d.k==="same"?"<i>gate 0.0917</i>":""}</div>`:""}</div><span class="v">${s.toFixed(3)}</span></div>`}).join("");
+ wv.textContent=w.toFixed(2);
+ document.getElementById("ywv").textContent=yw.toFixed(2);document.getElementById("yav").textContent=ya.toFixed(2);
+ const b1d=S(D[2],.7,-1),yd=.7*yw+.3*Math.max(2*(ya-.5),0);
+ document.getElementById("yout").textContent=`With the task's own weights this gives S = ${yd.toFixed(3)}. ${yd>GATE?"It clears the gate, so the reward is "+yd.toFixed(3):"It falls below the gate, so the reward is 0"}, and it sits ${yd>=b1d?(yd-b1d).toFixed(3)+" above":(b1d-yd).toFixed(3)+" below"} the gradient-boosted reference.`;
+ const b0=S(D[1],w,pi),b1=S(D[2],w,pi),c=S(D[3],w,pi);
+ ver.textContent=`The gradient-boosted reference beats the cell-type model by ${(b1-b0).toFixed(3)}, which covers only ${Math.round((b1-b0)/(c-b0)*100)}% of the distance to the measurement ceiling.`;
+ gn.textContent=def?"The gate is defined for the task's own settings: w = 0.70 and all four proteins.":"The gate line only appears at the task's own settings (w = 0.70, all four proteins).";
+}
+document.getElementById("w").addEventListener("input",e=>{w=+e.target.value;draw()});
+pb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;pi=+b.dataset.i;pb.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
+["yw","ya"].forEach(id=>document.getElementById(id).addEventListener("input",draw));
+document.getElementById("reset").addEventListener("click",()=>{w=.7;pi=-1;document.getElementById("w").value=.7;pb.querySelectorAll("button").forEach((x,i)=>x.setAttribute("aria-pressed",i===0));draw()});
+draw();
+
+document.getElementById("prot").innerHTML=P.map((p,i)=>{const r=[["Transcript","s",D[0].W[i]],["B1","b",D[2].W[i]],["Ceiling","c",D[3].W[i]]];
+ return `<div class="card"><h3>${p}</h3>${r.map(([n,c,v])=>`<div class="mini"><span>${n}</span><div class="track"><div class="fill ${c}" style="width:${v*100}%"></div><div class="adv" style="left:40%"></div></div><b>${v.toFixed(2)}</b></div>`).join("")}<p class="note" style="margin:12px 0 0">B1 AUROC ${D[2].A[i].toFixed(3)} · ceiling ${D[3].A[i].toFixed(2)}</p></div>`}).join("");
+
+
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const svg=document.getElementById("tissue"),cells=[];
+const TY=[{n:"Tumour",c:"#F2C9BE"},{n:"T cell",c:"#BFD0F2"},{n:"Macrophage",c:"#D9C7EE"},{n:"Stroma",c:"#C5E2DA"}];
+for(let y=18;y<375;y+=21)for(let x=14+(y/21%2)*10;x<595;x+=21){
+ const jx=x+(rnd()-.5)*8,jy=y+(rnd()-.5)*8;
+ const d1=Math.hypot(jx-200,jy-170),band=Math.abs(jy-(0.35*jx+150));
+ let t=d1<120||(jx>390&&jy<140&&rnd()<.9)?0:band<34?3:2;
+ if(t!==3&&rnd()<(t===0?.1:.45))t=1;if(t===2&&rnd()<.5)t=0;
+ const hot=Math.exp(-(((jx-470)**2+(jy-260)**2)/9000))+0.8*Math.exp(-(((jx-150)**2+(jy-120)**2)/5000));
+ const base=t===0?.15:t===2?.3:t===1?.08:.02;
+ cells.push({x:jx,y:jy,r:8+rnd()*2.6,t,p:Math.min(1,base+hot*(t===3?.15:.8)*rnd()+rnd()*.06)});}
+svg.innerHTML=`<rect width="600" height="380" fill="#FBF1EC"/>`+cells.map((c,i)=>`<g id="c${i}"><ellipse cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" rx="${c.r.toFixed(1)}" ry="${(c.r*.84).toFixed(1)}" stroke="#D98A78" stroke-width=".9"/><circle cx="${(c.x+1).toFixed(1)}" cy="${(c.y-.5).toFixed(1)}" r="${(c.r*.36).toFixed(1)}" fill="#5867C4" opacity=".85"/></g>`).join("")
++`<g id="lab" font-family="Inter,system-ui,sans-serif" font-size="13" font-weight="600"></g>`;
+const lab=svg.querySelector("#lab"),capt=document.getElementById("capt");
+function view(prot){
+ cells.forEach((c,i)=>{const e=svg.querySelector("#c"+i+" ellipse");
+  e.setAttribute("fill",prot?`rgba(199,63,40,${(.06+c.p*.88).toFixed(2)})`:TY[c.t].c)});
+ lab.innerHTML=prot?`<rect x="362" y="316" width="214" height="40" rx="10" fill="#FFFFFF" opacity=".9"/><text x="374" y="333" fill="#15161B">Bright and dim tumour cells,</text><text x="374" y="349" fill="#15161B">one RNA type</text>`
+ :TY.map((t,i)=>`<g transform="translate(${16+i*112},350)"><rect width="104" height="24" rx="12" fill="#FFFFFF" opacity=".92"/><circle cx="13" cy="12" r="6" fill="${t.c}" stroke="#D98A78"/><text x="24" y="16.5" fill="#15161B">${t.n}</text></g>`).join("");
+ capt.textContent=prot?"Protein view: PD-L1 staining. Cells of the same type can be bright or dim, and that difference is what has to be predicted.":"RNA view: what the agent gets, each cell coloured by its RNA-defined type.";
+ document.getElementById("vR").setAttribute("aria-pressed",!prot);document.getElementById("vP").setAttribute("aria-pressed",prot);}
+document.getElementById("vR").addEventListener("click",()=>view(false));
+document.getElementById("vP").addEventListener("click",()=>view(true));
+view(false);
+
+let s2=11;const r2=()=>(s2=(s2*16807)%2147483647)/2147483647;
+const gauss=()=>Math.sqrt(-2*Math.log(r2()+1e-12))*Math.cos(2*Math.PI*r2());
+const GT=[{n:"T cells",m:.4,c:"#2D48C8"},{n:"Macrophages",m:1.3,c:"#3D829E"},{n:"Tumour",m:2.3,c:"#C73F28"}];
+const pts=[];GT.forEach((g,t)=>{for(let i=0;i<70;i++){const y=g.m+.42*gauss();pts.push({t,y,e1:gauss(),e2:gauss()})}});
+const rank=a=>{const o=a.map((v,i)=>[v,i]).sort((p,q)=>p[0]-q[0]),r=new Array(a.length);let i=0;while(i<o.length){let j=i;while(j+1<o.length&&o[j+1][0]===o[i][0])j++;for(let k=i;k<=j;k++)r[o[k][1]]=(i+j)/2;i=j+1}return r};
+const sp=(x,y)=>{const a=rank(x),b=rank(y),n=a.length,ma=a.reduce((s,v)=>s+v,0)/n,mb=b.reduce((s,v)=>s+v,0)/n;let c=0,va=0,vb=0;for(let i=0;i<n;i++){c+=(a[i]-ma)*(b[i]-mb);va+=(a[i]-ma)**2;vb+=(b[i]-mb)**2}return va&&vb?c/Math.sqrt(va*vb):0};
+const PRED={type:p=>GT[p.t].m,tx:p=>GT[p.t].m*.6+.02*(p.y-GT[p.t].m)/.42+.5*p.e1,sig:p=>GT[p.t].m+.18*(p.y-GT[p.t].m)/.42+.37*p.e2};
+const scv=document.getElementById("sc"),db=document.getElementById("dbtns");
+function demo(m){
+ const pr=pts.map(PRED[m]),ys=pts.map(p=>p.y);
+ const pool=sp(pr,ys);let Wv=0;
+ GT.forEach((g,t)=>{const ix=pts.map((p,i)=>p.t===t?i:-1).filter(i=>i>=0);Wv+=ix.length/pts.length*sp(ix.map(i=>pr[i]),ix.map(i=>ys[i]))});
+ document.getElementById("rPool").textContent=pool.toFixed(2);document.getElementById("rW").textContent=Math.max(Wv,0).toFixed(2);
+ const xmin=Math.min(...ys),xmax=Math.max(...ys),ymin=Math.min(...pr),ymax=Math.max(...pr);
+ const X=v=>50+(v-xmin)/(xmax-xmin)*490,Y=v=>340-(ymax>ymin?(v-ymin)/(ymax-ymin):.5)*310;
+ scv.innerHTML=`<line x1="50" y1="345" x2="545" y2="345" stroke="currentColor" opacity=".25"/><line x1="45" y1="20" x2="45" y2="345" stroke="currentColor" opacity=".25"/>
+<text x="545" y="370" text-anchor="end" font-size="13" fill="currentColor" opacity=".7" font-family="Inter,sans-serif">measured protein →</text>
+<text x="20" y="190" font-size="13" fill="currentColor" opacity=".7" font-family="Inter,sans-serif" transform="rotate(-90 20 190)" text-anchor="middle">prediction →</text>`
+ +pts.map((p,i)=>`<circle cx="${X(p.y).toFixed(1)}" cy="${(Y(pr[i])+(m==="type"?(p.e1*4):0)).toFixed(1)}" r="4.2" fill="${GT[p.t].c}" fill-opacity=".55"/>`).join("")
+ +GT.map((g,t)=>{const ix=pts.filter(p=>p.t===t);const cx=X(ix.reduce((s,p)=>s+p.y,0)/ix.length),cy=Math.min(...ix.map(p=>Y(pr[pts.indexOf(p)])))-14;return `<text x="${cx.toFixed(0)}" y="${Math.max(cy,16).toFixed(0)}" text-anchor="middle" font-size="13" font-weight="600" fill="${g.c}" font-family="Inter,sans-serif">${g.n}</text>`}).join("");
+ scv.style.color=getComputedStyle(document.body).color;
+ db.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));}
+db.addEventListener("click",e=>{const b=e.target.closest("button");if(b)demo(b.dataset.m)});
+demo("type");
+
+const links=[...document.querySelectorAll("nav a")];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id))})},{rootMargin:"-45% 0px -50% 0px"});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)spy.observe(s)});
+
+const sh=document.getElementById("share");
+sh.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);sh.textContent="Link copied"}catch(e){sh.textContent="Copy blocked; use the address bar"}setTimeout(()=>sh.textContent="Copy link",2500)});
+
+try{document.querySelectorAll(".tex").forEach(el=>katex.render(el.dataset.tex,el,{throwOnError:false,displayMode:el.classList.contains("eq")}))}catch(e){}
+}
+</script>
+</body>
+</html>

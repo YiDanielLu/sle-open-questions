@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Response biomarkers from H&amp;E</title>
+<meta name="claude:search" content="An interactive explainer for an open benchmark question: reconstructing spatial expression maps of 40 treatment-response genes from an H&amp;E image alone, in tumour sections from unseen patients and an unseen tissue. A drawn tissue patch switches between the stain, a measured gene map and two predicted maps with a live correlation; a gene explorer sorts and filters the reference model's per-gene scores; a score calculator, the verifier pipeline, and collapsible methods, limits and references follow. Also called a task card or benchmark one-pager.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#FAF9F6,#0A0A0B);--sheet:light-dark(#FFFFFF,#151518);--ink:light-dark(#15161B,#F0EEE8);
+--muted:light-dark(#5A5D68,#A6A59F);--faint:light-dark(#8D909A,#77766F);--rule:light-dark(#E5E2DB,#2A2A2A);
+--accent:light-dark(#2D48C8,#9BA7FF);--accent-ink:light-dark(#1E3091,#AAB4FF);--wash:light-dark(#EDF0FC,#1B1D28);
+--mark:light-dark(#C73F28,#D29C52);--teal:light-dark(#3D829E,#73B6CE);
+--sky1:light-dark(#FFE9D8,#1A1C2E);--sky2:light-dark(#F3EAF6,#121320);--sky3:light-dark(#E3ECFA,#0E0F16);
+--serif:"Newsreader","Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,6vw,58px);letter-spacing:-.015em}
+h2{font-size:clamp(30px,4vw,42px);margin-bottom:14px}
+h3{font-size:22px;margin-bottom:6px}
+h1 em,h2 em{color:var(--accent-ink)}
+p{margin:0 0 12px;max-width:68ch}
+a{color:var(--accent-ink);text-underline-offset:3px}
+code{font:13.5px/1.4 var(--mono);overflow-wrap:anywhere;background:var(--wash);padding:1px 5px;border-radius:5px}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.sky{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 45%,var(--sky3) 80%,var(--paper) 100%)}
+header{position:sticky;top:12px;z-index:5;padding:0 max(5vw,16px)}
+.bar{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:16px;padding:8px 10px 8px 16px;border-radius:999px;background:color-mix(in srgb,var(--sheet) 70%,transparent);backdrop-filter:blur(12px);box-shadow:0 6px 24px rgb(40 34 28/.08);border:1px solid color-mix(in srgb,var(--rule) 60%,transparent)}
+.brand{display:flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand svg{width:26px;height:26px;flex:none}
+.brand span{font:19px var(--serif)}
+nav{display:flex;gap:2px;overflow-x:auto;margin-left:auto}
+nav a{flex:none;color:var(--muted);text-decoration:none;padding:10px 12px;border-radius:999px;font-size:14.5px}
+nav a:hover,nav a:focus-visible,nav a[aria-current=true]{color:var(--ink);background:var(--wash)}
+.eyebrow{display:block;font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,48px)}
+.lead{font-size:18.5px;color:var(--muted);margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+button,.btn{font:500 15px var(--sans);min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.btn.pri{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.plate{background:var(--sheet);border:1px solid var(--rule);border-radius:22px;padding:12px;box-shadow:0 18px 50px rgb(40 34 28/.10);margin:0}
+#he{display:block;width:100%;aspect-ratio:32/20;border-radius:14px}
+.cap{color:var(--muted);font-size:14px;padding:10px 4px 2px}
+.seg{display:inline-flex;gap:6px;flex-wrap:wrap}
+.rr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;padding:10px 4px 0}
+.rr strong{font:400 30px/1 var(--serif)}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:clamp(28px,4vw,48px)}
+.figs div{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:16px}
+.figs strong{display:block;font:400 clamp(28px,3.4vw,38px)/1.1 var(--serif)}
+.figs span{color:var(--muted);font-size:14px}
+.note{color:var(--muted);font-size:14px;margin-top:10px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:start}
+.ctl{display:flex;flex-direction:column;gap:16px;margin-top:18px}
+.ctl label{font-weight:600;font-size:15px;display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:clamp(16px,2.5vw,26px)}
+.row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;padding:8px 0}
+.track{position:relative;height:24px;background:var(--wash);border-radius:6px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--faint);transition:width .25s}
+.row.b1 .fill{background:var(--accent)}.row.you .fill{background:var(--mark)}
+.v{font:500 14px var(--mono);text-align:right}
+.gate{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--mark)}
+.gate i{position:absolute;top:-21px;left:4px;font:500 12px var(--mono);color:var(--mark);white-space:nowrap;font-style:normal}
+.verdict{font:400 22px/1.3 var(--serif);margin-top:18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 8px}
+.tools b{font:500 12.5px var(--mono);color:var(--faint);text-transform:uppercase}
+.genes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.g{display:grid;grid-template-columns:6.2em minmax(0,1fr) 3.2em;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule)}
+.g span{font:500 14px var(--mono)}
+.g .track{height:16px}
+.g .fill{background:var(--accent)}
+.g .fill.lo{background:var(--mark)}
+.g .line{position:absolute;top:-3px;bottom:-3px;border-left:2px dotted var(--faint)}
+.g b{font:500 13px var(--mono);text-align:right}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.steps .card p{font-size:15px;color:var(--muted);margin:0}
+.num{display:block;font:500 13px var(--mono);color:var(--mark);margin-bottom:8px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 12px 11px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 12.5px var(--mono);color:var(--faint);text-transform:uppercase}
+td.n{font:500 14px var(--mono);white-space:nowrap}
+.ok{color:var(--accent)}.no{color:var(--faint)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font:400 23px var(--serif);padding:18px 0;min-height:44px}
+details>div{padding-bottom:20px}
+details ul{margin:0 0 12px;padding-left:20px;max-width:72ch}
+details li{margin-bottom:7px}
+.eq{overflow-x:auto;overflow-y:hidden;padding:10px 0;margin:6px 0 4px;font-size:16px}
+.katex{font-size:1.08em}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule)}
+footer .brand span{font-size:17px}
+@media(max-width:900px){.hero,.two{grid-template-columns:minmax(0,1fr)}.steps,.figs{grid-template-columns:repeat(2,minmax(0,1fr))}.genes{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:540px){.steps{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.8em}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--faint)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="sky">
+<header><div class="bar">
+<a class="brand" href="#overview" aria-label="Science's Last Exam open question, top of page"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="27.5" cy="16" r="2.6" fill="#2D48C8"/></svg><span>Science’s <em>Last Exam</em></span></a>
+<nav aria-label="Sections"><a href="#overview">Overview</a><a href="#genes">Gene explorer</a><a href="#scores">Score</a><a href="#verifier">Verifier</a><a href="#methods">Methods</a></nav>
+</div></header>
+
+<section class="band" id="overview" style="padding-top:0"><div class="wrap">
+<div class="hero">
+<div>
+<span class="eyebrow">Open question · Inverse problem · Biology</span>
+<h1>Read the immune map <em>from the stain.</em></h1>
+<p class="lead">Can an agent reconstruct where 40 treatment-response genes, among them CD8A, CXCL9 and CD274, are expressed in a tumour, working from the H&amp;E image alone, for patients and a tissue type it has never seen?</p>
+<p>Every pathology archive holds H&amp;E slides; almost none hold the matching molecular maps. The current standard recipe, a frozen pathology encoder with ridge regression, reaches a mean correlation of 0.34 on the hidden sections, and stays below 0.1 for IFNG, IDO1 and CXCL13.</p>
+<div class="btns"><a class="btn pri" href="#genes">Explore genes</a><a class="btn" href="#verifier">How it is verified</a></div>
+</div>
+<figure class="plate">
+<canvas id="he" role="img" aria-label="Drawn tissue patch on a grid of 50 micrometre tiles. Switch between the H&amp;E stain, a measured CXCL9 map and two predicted maps; the correlation with the measured map updates."></canvas>
+<div class="rr"><span class="seg" role="group" aria-label="Tissue view" id="views">
+<button data-v="he" aria-pressed="true">H&amp;E</button><button data-v="truth" aria-pressed="false">Measured CXCL9</button><button data-v="img" aria-pressed="false">Image model</button><button data-v="cells" aria-pressed="false">Cell count only</button></span>
+<span><strong id="rv">–</strong> <span class="note" id="rl"></span></span></div>
+<figcaption class="cap" id="capt">The stain the agent receives, cut into 50 µm tiles.</figcaption>
+</figure>
+</div>
+<div class="figs">
+<div><strong>70,762</strong><span>training tiles from three FFPE sections, each with counts for 18,027 genes</span></div>
+<div><strong>2</strong><span>hidden sections from new patients, one from a tissue absent from training</span></div>
+<div><strong>40</strong><span>response genes to map, scored one by one</span></div>
+<div><strong>0.1945</strong><span>the score a submission has to beat; above it, the reward is S</span></div>
+</div>
+</div></section>
+</div>
+
+<section class="band" id="genes"><div class="wrap">
+<span class="eyebrow">Gene explorer</span>
+<h2>Lineage genes come easily, <em>immune signals do not.</em></h2>
+<p>Per-gene Pearson correlation of the reference model (frozen H-optimus-0 encoder and ridge regression) on the two hidden sections. Epithelial, stromal and proliferation genes leave a visible trace in morphology. The interferon-induced chemokines and checkpoint genes that matter most for immunotherapy mostly do not.</p>
+<div class="tools">
+<span class="seg" role="group" aria-label="Section" id="secb"><button data-s="2" aria-pressed="true">Mean of both</button><button data-s="0" aria-pressed="false">Section A</button><button data-s="1" aria-pressed="false">Section B</button></span>
+<span class="seg" role="group" aria-label="Sort order" id="sortb"><button data-o="v" aria-pressed="true">Sort by score</button><button data-o="g" aria-pressed="false">Group by biology</button></span>
+</div>
+<div class="tools" style="margin-top:0"><b>Show</b><span class="seg" role="group" aria-label="Gene group" id="grpb"></span></div>
+<div class="genes" id="glist"></div>
+<p class="note" id="gsum"></p>
+<p class="note">Red bars fall below 0.1. The dotted line marks 0.3, the upper end of the range where most immune and checkpoint genes sit. Gene groups are a convenience for browsing and play no part in scoring.</p>
+</div></section>
+
+<section class="band" id="scores" style="background:var(--sheet);border-block:1px solid var(--rule)"><div class="wrap two">
+<div>
+<span class="eyebrow">Score</span>
+<h2>Counting cells gets you <em>to the gate, not past it.</em></h2>
+<p>Tiles with more cells tend to carry more transcripts of almost any gene, so predicting log(1 + cell count) for every gene already scores 0.1944. The gate sits just above it. Try a submission by setting its mean correlation in each hidden section.</p>
+<div class="tex eq" data-tex="S=\frac{1}{2}\sum_{s}\frac{1}{40}\sum_{g}r_{s,g},\qquad R=\begin{cases}S & S>0.1945\\ 0 & \text{otherwise}\end{cases}">S = mean over 2 sections and 40 genes of the Pearson r; reward R = S if S &gt; 0.1945, else 0</div>
+<div class="ctl">
+<div><label for="yc">Mean <span class="tex" data-tex="r">r</span>, section A: <span id="ycv"></span></label><input type="range" id="yc" min="0" max="0.8" step="0.01" value="0.40"></div>
+<div><label for="yb">Mean <span class="tex" data-tex="r">r</span>, section B: <span id="ybv"></span></label><input type="range" id="yb" min="0" max="0.8" step="0.01" value="0.30"></div>
+<button id="reset" style="align-self:flex-start">Reset</button>
+</div>
+</div>
+<div class="card">
+<div id="bars" style="padding-top:14px"></div>
+<p class="verdict" id="verdict"></p>
+<p class="note">Both baselines were run through the verifier containers on the real hidden sections. No replicate section exists, so the highest reachable score has not been measured.</p>
+</div>
+</div></section>
+
+<section class="band" id="verifier"><div class="wrap">
+<span class="eyebrow">Verification</span>
+<h2>The agent never sees <em>the hidden slides.</em></h2>
+<p>Agents submit code, not maps. A separate verifier with no network access runs that code on the two hidden sections, after renaming and reshuffling the tiles so that nothing can be looked up by name, order or position.</p>
+<div class="steps">
+<div class="card"><span class="num">01 / 04</span><h3>Train</h3><p>Three FFPE sections (cervical cancer, breast DCIS, non-diseased kidney): H&amp;E tiles of 224 × 224 px at 0.5 µm per pixel on a 50 µm grid, with counts for 18,027 genes per tile. Open H-optimus-0 weights are included.</p></div>
+<div class="card"><span class="num">02 / 04</span><h3>Submit</h3><p><code>predict.py</code>, its weights (16 GB at most) and a short <code>METHOD.md</code>. The agent has 72 hours on one A100-class GPU and no internet.</p></div>
+<div class="card"><span class="num">03 / 04</span><h3>Run blind</h3><p>New random tile ids, shuffled order and coordinates shifted by a constant. The code runs as an unprivileged user, once per section, with 2 hours for both.</p></div>
+<div class="card"><span class="num">04 / 04</span><h3>Score</h3><p>Pearson correlation per gene and section over tiles with at least 5 cells, averaged into S. The reward is S when S exceeds 0.1945 and zero otherwise; passing entries are ranked.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="methods" style="background:var(--sheet);border-top:1px solid var(--rule)"><div class="wrap">
+<span class="eyebrow">Methods &amp; limits</span>
+<h2>Behind <em>the question</em></h2>
+<details open><summary>Why is this a hard problem?</summary><div>
+<p>An H&amp;E slide is an indirect and incomplete record of a tumour's molecular state. Morphology shows where epithelium, stroma and dense lymphocyte infiltrates are, but whether those T cells are producing interferon, or whether tumour cells have switched on PD-L1, leaves at most a faint trace in the stain.</p>
+<p>The test is also deliberately out of distribution. Both hidden sections come from new patients and were released after every training section; one comes from a tissue absent from training, and both were preserved differently from the training sections. Published models lose about a third of their accuracy when moved to organs they were not trained on.</p>
+<p>If it can be done, the payoff is large: response biomarkers could be read retrospectively from the H&amp;E slides that already exist for nearly every treated patient.</p>
+</div></details>
+<details><summary>How is the score calculated?</summary><div>
+<ul>
+<li>Each hidden tile covers 50 × 50 µm. Its count is the sum over the cells whose centroids fall inside it, and the target is log(1 + count). We score tiles with at least 5 cells, which keeps about 92% of them.</li>
+<li>For each section <span class="tex" data-tex="s">s</span> and gene <span class="tex" data-tex="g">g</span>, <span class="tex" data-tex="r_{s,g}">r</span> is the Pearson correlation between predicted and measured values across tiles. A gene with constant predictions counts as 0.
+<div class="tex eq" data-tex="r_{s,g}=\operatorname{corr}\big(\hat y_{s,g},\;\log(1+c_{s,g})\big)\ \text{over tiles with}\ n_{\text{cells}}\ge 5">r = Pearson correlation of prediction and log(1 + count) over tiles with at least 5 cells</div></li>
+<li>S is the mean of <span class="tex" data-tex="r_{s,g}">r</span> over 40 genes and 2 sections. It is at most 1, and close to 0 or slightly negative for a predictor without signal.</li>
+<li>The gate is the cell-count baseline (0.19444) rounded up to 0.1945, so that baseline earns nothing while every honest image model is ranked on one continuous scale.</li>
+</ul>
+</div></details>
+<details><summary>How stable are the numbers?</summary><div>
+<ul>
+<li>The reference model gave the same score, 0.3387, in three independent runs.</li>
+<li>Under the same recipe, held-out training sections score 0.474 (cervix), 0.290 (breast) and 0.399 (kidney), so section-to-section spread is substantial.</li>
+<li>Scorer self-test on synthetic data: the measured map scores 1.0000 with rows in any order, the same map with tiles shuffled scores 0.0072, and the map plus noise scores 0.6185.</li>
+<li>Tile cutting was checked section by section: the H&amp;E-to-assay registration residual has a median of 0.4 to 3.1 µm, and random tiles recounted from the raw matrix matched exactly.</li>
+</ul>
+</div></details>
+<details><summary>What remains unproven?</summary><div>
+<ul>
+<li>There are two hidden sections, one patient each. The ranking is reliable across tiles and genes, less so across patients.</li>
+<li>No replicate section exists, so we cannot say how high a perfect model could score.</li>
+</ul>
+</div></details>
+<details><summary>Related work and its shortcomings</summary><div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>Work</th><th>Result</th><th>Shortcoming</th></tr></thead>
+<tbody>
+<tr><td>HEST-Benchmark</td><td>Frozen encoders with linear regression; best average Pearson about 0.42</td><td>Patients split within the same cohort, so no shift in tissue or protocol</td></tr>
+<tr><td>CELLO</td><td>0.4390 on seen organs (top 50 variable genes)</td><td>Drops to 0.2801 on organs it was not trained on</td></tr>
+<tr><td>Tsang et al.</td><td>0.174 across 5,000 genes at single-cell resolution</td><td>One tissue only; accuracy falls as genes get sparser</td></tr>
+<tr><td>Frozen encoder + ridge (this task)</td><td>0.3387 on the hidden sections</td><td>Below 0.1 for IFNG, IDO1 and CXCL13</td></tr>
+</tbody></table></div>
+</div></details>
+<details><summary>Data and sources</summary><div>
+<p>Version of 8 December 2026. The numbers on this page come from the verifier runs and the scorer self-test; the tissue drawing and its maps are schematic.</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2406.16192">HEST-1k and HEST-Benchmark</a> · Jaume et al., arXiv 2406.16192, 2024</li>
+<li><a href="https://arxiv.org/abs/2609.36429">CELLO</a> · Gao et al., arXiv 2609.36429, 2026</li>
+<li><a href="https://arxiv.org/abs/2611.13649">Single-cell expression from histology</a> · Tsang et al., arXiv 2611.13649, 2026</li>
+<li><a href="https://huggingface.co/bioptimus/H-optimus-0">H-optimus-0 pathology encoder</a> · Bioptimus, Apache 2.0</li>
+<li>Atera whole-transcriptome in situ, FFPE cervical, breast (DCIS) and non-diseased kidney sections (training) · 10x Genomics, CC BY 4.0</li>
+</ul>
+<p class="note">Every section has a post-run H&amp;E image of the same tissue. The two hidden test sections are later de-identified public releases, not named here so that they stay hidden. All sections are de-identified; the measured maps are the assay's own counts, so no label was produced by a model.</p>
+</div></details>
+</div></section>
+
+<footer class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
+<span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="27.5" cy="16" r="2.6" fill="#2D48C8"/></svg><span>Science’s <em>Last Exam</em></span></span>
+<span>Response biomarkers v2026-12-08 · Open question</span><button id="share" type="button">Copy link</button></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const G={"CD8A":[.194,.294,"T cell"],"CD3E":[.394,.426,"T cell"],"CD4":[.531,.386,"T cell"],"FOXP3":[.226,.18,"T cell"],"GZMB":[.29,.172,"T cell"],"GZMK":[.245,.382,"T cell"],"PRF1":[.221,.24,"T cell"],"IFNG":[.041,.048,"IFN & antigen"],"CXCL9":[.214,.228,"IFN & antigen"],"CXCL10":[.165,.28,"IFN & antigen"],"CXCL11":[.357,.736,"IFN & antigen"],"CXCL13":[.064,.083,"IFN & antigen"],"CD274":[.134,.129,"Checkpoint"],"PDCD1":[.116,.209,"Checkpoint"],"PDCD1LG2":[.371,.234,"Checkpoint"],"CTLA4":[.421,.265,"Checkpoint"],"LAG3":[.093,.146,"Checkpoint"],"TIGIT":[.216,.218,"Checkpoint"],"HAVCR2":[.472,.377,"Checkpoint"],"TOX":[.329,.173,"T cell"],"TCF7":[.513,.312,"T cell"],"IDO1":[.078,.085,"IFN & antigen"],"STAT1":[.681,.594,"IFN & antigen"],"MS4A1":[.143,.197,"B cell"],"CD79A":[.056,.179,"B cell"],"MZB1":[.159,.159,"B cell"],"CD68":[.524,.498,"Myeloid"],"CD163":[.531,.402,"Myeloid"],"MRC1":[.539,.312,"Myeloid"],"PTPRC":[.472,.405,"Myeloid"],"MKI67":[.592,.508,"Tumour & stroma"],"EPCAM":[.84,.835,"Tumour & stroma"],"PECAM1":[.58,.395,"Tumour & stroma"],"TGFB1":[.514,.423,"Tumour & stroma"],"VEGFA":[.534,.632,"Tumour & stroma"],"HLA-DRA":[.45,.373,"IFN & antigen"],"CCL5":[.182,.273,"T cell"],"NKG7":[.23,.26,"T cell"],"B2M":[.761,.567,"IFN & antigen"],"COL1A1":[.649,.363,"Tumour & stroma"]};
+const GROUPS=["All","T cell","Checkpoint","IFN & antigen","B cell","Myeloid","Tumour & stroma"];
+let sec=2,ord="v",grp="All";
+const val=x=>sec===2?(x[0]+x[1])/2:x[sec];
+const grpb=document.getElementById("grpb");
+grpb.innerHTML=GROUPS.map((g,i)=>`<button data-g="${g}" aria-pressed="${i===0}">${g}</button>`).join("");
+function genes(){
+ let L=Object.entries(G).filter(([n,x])=>grp==="All"||x[2]===grp).map(([n,x])=>({n,v:val(x),g:x[2]}));
+ L.sort(ord==="v"?(a,b)=>b.v-a.v:(a,b)=>GROUPS.indexOf(a.g)-GROUPS.indexOf(b.g)||b.v-a.v);
+ document.getElementById("glist").innerHTML=L.map(o=>`<div class="g" title="${o.g}"><span>${o.n}</span><div class="track"><div class="fill${o.v<.1?" lo":""}" style="width:${o.v/.9*100}%"></div><div class="line" style="left:${.3/.9*100}%"></div></div><b>${o.v.toFixed(2)}</b></div>`).join("");
+ const m=L.reduce((s,o)=>s+o.v,0)/L.length,lo=L.filter(o=>o.v<.1).length;
+ document.getElementById("gsum").textContent=`${L.length} genes shown, mean r = ${m.toFixed(3)}; ${lo} below 0.1.`;
+}
+const press=(box,b)=>box.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+document.getElementById("secb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;sec=+b.dataset.s;press(e.currentTarget,b);genes()});
+document.getElementById("sortb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ord=b.dataset.o;press(e.currentTarget,b);genes()});
+grpb.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;grp=b.dataset.g;press(grpb,b);genes()});
+genes();
+
+const GATE=.1945,MAX=.8;
+const yc=document.getElementById("yc"),yb=document.getElementById("yb");
+function score(){
+ const c=+yc.value,b=+yb.value,s=(c+b)/2;
+ document.getElementById("ycv").textContent=c.toFixed(2);document.getElementById("ybv").textContent=b.toFixed(2);
+ const R=[{k:"b0",n:"Cell count only (B0)",s:.1944},{k:"b1",n:"Frozen encoder + ridge (B1)",s:.3387},{k:"you",n:"Your submission",s}];
+ document.getElementById("bars").innerHTML=R.map((d,i)=>`<div class="row ${d.k}"><span>${d.n}</span><div class="track"><div class="fill" style="width:${d.s/MAX*100}%"></div><div class="gate" style="left:${GATE/MAX*100}%">${i===0?"<i>gate 0.1945</i>":""}</div></div><span class="v">${d.s.toFixed(3)}</span></div>`).join("");
+ document.getElementById("verdict").textContent=s>GATE?`S = ${s.toFixed(3)} clears the gate, so the reward is ${s.toFixed(3)}; that is ${s>=.3387?(s-.3387).toFixed(3)+" above":(.3387-s).toFixed(3)+" below"} the reference model.`:`S = ${s.toFixed(3)} does not clear the gate, so the reward is 0.`;
+}
+[yc,yb].forEach(x=>x.addEventListener("input",score));
+document.getElementById("reset").addEventListener("click",()=>{yc.value=.4;yb.value=.3;score()});
+score();
+
+
+let sd=5;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;
+const gs=()=>Math.sqrt(-2*Math.log(rn()+1e-12))*Math.cos(2*Math.PI*rn());
+const NX=32,NY=20,T=[];
+const blob=(x,y,cx,cy,s)=>Math.exp(-(((x-cx)**2+(y-cy)**2)/(2*s*s)));
+for(let j=0;j<NY;j++)for(let i=0;i<NX;i++){
+ const tissue=1-blob(i,j,30,1,5)-blob(i,j,1,19,4);
+ const tumour=Math.max(0,Math.sin(i*.45+j*.2)*Math.cos(j*.5-i*.1));
+ const lymph=blob(i,j,8,6,2.2)+blob(i,j,22,13,2.6)+.6*blob(i,j,15,4,1.6);
+ const cells=Math.max(0,Math.round(tissue*(8+12*tumour+1.5*lymph+5*rn())));
+ const ifn=lymph*(.4+.6*blob(i,j,22,13,3))+.15*tumour*rn();
+ const truth=Math.log1p(Math.max(0,4*ifn+.01*cells+.5*gs()));
+ T.push({i,j,cells,tumour,lymph,truth,e:gs()});}
+const P={truth:t=>t.truth,img:t=>.9*t.lymph+.3*t.e,cells:t=>Math.log1p(t.cells)};
+const corr=(f)=>{const S=T.filter(t=>t.cells>=5),a=S.map(f),b=S.map(t=>t.truth),n=a.length,ma=a.reduce((s,v)=>s+v,0)/n,mb=b.reduce((s,v)=>s+v,0)/n;let c=0,va=0,vb=0;for(let k=0;k<n;k++){c+=(a[k]-ma)*(b[k]-mb);va+=(a[k]-ma)**2;vb+=(b[k]-mb)**2}return c/Math.sqrt(va*vb)};
+const cv=document.getElementById("he"),ctx=cv.getContext("2d");let mode="he";
+const CAP={he:"The stain the agent receives, cut into 50 µm tiles.",truth:"Measured CXCL9 per tile: the answer the verifier holds back.",img:"A map an image model might produce: it finds the lymphoid aggregates but misses where they are active.",cells:"Predicting cell count for every gene: dense tiles light up whether or not CXCL9 is there."};
+function paint(){
+ const w=cv.clientWidth,h=w*20/32,dpr=window.devicePixelRatio||1;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+ const tw=w/NX,th=h/NY;
+ if(mode==="he"){
+  let s2=3;const r2=()=>(s2=(s2*16807)%2147483647)/2147483647;
+  ctx.fillStyle="#F7E4EC";ctx.fillRect(0,0,w,h);
+  T.forEach(t=>{if(t.cells===0)return;ctx.fillStyle=`rgba(226,${150-t.tumour*30|0},${185-t.tumour*20|0},${.35+.4*Math.min(1,t.cells/20)})`;ctx.fillRect(t.i*tw,t.j*th,tw+.5,th+.5);
+   for(let k=0;k<Math.min(t.cells,12);k++){const big=t.tumour>.4&&r2()<.6;ctx.fillStyle=t.lymph>.4?"rgba(58,34,110,.85)":"rgba(92,52,140,.75)";ctx.beginPath();ctx.ellipse(t.i*tw+r2()*tw,t.j*th+r2()*th,(big?2.4:1.4)*tw/18,(big?1.8:1.4)*tw/18,r2()*3,0,7);ctx.fill()}});
+ }else{
+  const f=P[mode],S=T.map(f),lo=Math.min(...S),hi=Math.max(...S);
+  ctx.fillStyle="#F3F1EC";ctx.fillRect(0,0,w,h);
+  T.forEach((t,k)=>{if(t.cells<5){ctx.fillStyle="#ECE9E2";ctx.fillRect(t.i*tw,t.j*th,tw+.5,th+.5);return}const q=(S[k]-lo)/(hi-lo||1);ctx.fillStyle=`rgb(${250-q*205|0},${246-q*174|0},${240-q*40|0})`;ctx.fillRect(t.i*tw+.5,t.j*th+.5,tw-1,th-1)});
+ }
+ document.getElementById("capt").textContent=CAP[mode];
+ const rv=document.getElementById("rv"),rl=document.getElementById("rl");
+ if(mode==="img"||mode==="cells"){rv.textContent="r = "+corr(P[mode]).toFixed(2);rl.textContent="vs measured map"}else{rv.textContent="";rl.textContent=""}
+}
+document.getElementById("views").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;mode=b.dataset.v;press(e.currentTarget,b);paint()});
+const ro=new ResizeObserver(paint);ro.observe(cv);
+
+const links=[...document.querySelectorAll("nav a")];
+const spy=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+en.target.id))})},{rootMargin:"-45% 0px -50% 0px"});
+links.forEach(a=>{const s=document.querySelector(a.getAttribute("href"));if(s)spy.observe(s)});
+const sh=document.getElementById("share");
+sh.addEventListener("click",async()=>{try{await navigator.clipboard.writeText(location.href);sh.textContent="Link copied"}catch(e){sh.textContent="Copy blocked; use the address bar"}setTimeout(()=>sh.textContent="Copy link",2500)});
+try{document.querySelectorAll(".tex").forEach(el=>katex.render(el.dataset.tex,el,{throwOnError:false,displayMode:el.classList.contains("eq")}))}catch(e){}
+}
+</script>
+</body>
+</html>
