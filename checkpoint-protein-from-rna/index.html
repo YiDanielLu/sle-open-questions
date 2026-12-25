@@ -129,7 +129,7 @@ footer .brand span{font-size:17px}
 <span class="eyebrow">Open question · Prediction · Biology</span>
 <h1>Same RNA. <em>Different protein.</em></h1>
 <p class="lead">Can an agent read the checkpoint protein state of a cell (PD-1, LAG-3, VISTA) from its in situ RNA profile alone, in a kidney tumour from a patient it has never seen?</p>
-<p>The obvious shortcut fails. PDCD1 transcripts are detected in only 2.7% of the CD8 T and NK cells that carry PD-1 protein, and we know of no published method that predicts these proteins well in tissue.</p>
+<p>The obvious shortcut fails. PDCD1 transcripts are detected in only 2.7% of the CD8 T and NK cells that carry PD-1 protein, and no published method is known to predict these proteins well in tissue.</p>
 <div class="btns"><a class="btn pri" href="#scores">Explore scores</a><a class="btn" href="#verifier">How it is verified</a></div>
 </div>
 <figure class="plate" style="margin:0">
@@ -152,7 +152,7 @@ footer .brand span{font-size:17px}
 <span class="eyebrow">Why two terms</span>
 <h2>Finding a cell is one thing. <em>Ranking it is another.</em></h2>
 <p>Even inside the cell type that expresses a protein, most cells carry none. A predictor can look good by finding the positive cells without knowing how much protein each of them has. The score therefore asks two questions separately: which cells are positive, and how much protein the positive cells carry.</p>
-<p>Switch between the predictors below and see how the two answers move apart.</p>
+<p>Switching between the predictors below shows how the two answers move apart.</p>
 <div class="seg" role="group" aria-label="Predictor" id="dbtns" style="margin-top:6px">
 <button data-m="type" aria-pressed="true">Cell-type mean</button><button data-m="bin" aria-pressed="false">Positive or not</button><button data-m="sig" aria-pressed="false">Graded signal</button></div>
 <div class="read"><div><strong id="rD">–</strong><span>AUROC: positive against negative cells</span></div><div class="hi"><strong id="rG">–</strong><span>G: Spearman with protein level among positive cells</span></div></div>
@@ -167,7 +167,7 @@ footer .brand span{font-size:17px}
 <div>
 <span class="eyebrow">Score explorer</span>
 <h2>A cell-type model <em>earns nothing.</em></h2>
-<p>The score combines two measures, each taken inside the cell types that express a protein and averaged over the three proteins: the Spearman correlation <span class="tex" data-tex="G">G</span> between prediction and protein level among positive cells, and the AUROC for telling positive from negative cells. Drag the weight <span class="tex" data-tex="w">w</span> to see which predictors stay above the gate.</p>
+<p>The score combines two measures, each taken inside the cell types that express a protein and averaged over the three proteins: the Spearman correlation <span class="tex" data-tex="G">G</span> between prediction and protein level among positive cells, and the AUROC for telling positive from negative cells. The weight <span class="tex" data-tex="w">w</span> can be changed to see which predictors stay above the gate.</p>
 <div class="tex eq" data-tex="S(w)=w\cdot\tfrac13\sum_{p}\max(G_p,0)+(1-w)\cdot\tfrac13\sum_{p}\max\!\big(2(\mathrm{AUROC}_p-0.5),0\big)">S(w) = w · mean max(G, 0) + (1 − w) · mean max(2(AUROC − 0.5), 0)</div>
 <div class="ctl">
 <div><label for="w">Weight <span class="tex" data-tex="w">w</span> on <span class="tex" data-tex="G">G</span>: <span id="wv">0.50</span></label>
@@ -175,7 +175,7 @@ footer .brand span{font-size:17px}
 <div class="rng"><span>0 · AUROC only</span><span>1 · G only</span></div></div>
 <div><label id="plab">Protein</label>
 <div class="seg" role="group" aria-labelledby="plab" id="pbtns" style="margin-top:8px"></div></div>
-<div><label>Try a submission</label>
+<div><label>Hypothetical submission</label>
 <label for="yw" style="display:block;font-weight:500;margin-top:8px">Mean <span class="tex" data-tex="G">G</span>: <span id="ywv">0.30</span></label>
 <input type="range" id="yw" min="0" max="1" step="0.01" value="0.3">
 <label for="ya" style="display:block;font-weight:500">Mean AUROC: <span id="yav">0.78</span></label>
@@ -224,19 +224,19 @@ footer .brand span{font-size:17px}
 <ul>
 <li>For the hidden section, each protein was measured again from the images. The level of a cell is the mean immunofluorescence intensity inside its outline minus the local background.</li>
 <li>A cell is positive for PD-1 or VISTA when its level lies above the point that separates the two populations of the expressing cell type (a two-component mixture). A cell is positive for LAG-3 when it has at least three bright spots in the LAG-3 image; its level is still the mean intensity.</li>
-<li>The cell types are 15 Leiden clusters built from RNA alone on the hidden section and then frozen. We did not use the cell groups supplied with the data, since those were derived from RNA and protein together. PD-1 is scored in CD8 T and NK cells and in other T cells, LAG-3 in CD8 T and NK cells, and VISTA in myeloid cells, over cells with at least 20 transcripts.</li>
+<li>The cell types are 15 Leiden clusters built from RNA alone on the hidden section and then frozen. The cell groups supplied with the data were not used, since those were derived from RNA and protein together. PD-1 is scored in CD8 T and NK cells and in other T cells, LAG-3 in CD8 T and NK cells, and VISTA in myeloid cells, over cells with at least 20 transcripts.</li>
 <li>For each protein <span class="tex" data-tex="p">p</span>, with <span class="tex" data-tex="K_p">K_p</span> its scored cell types, G is the Spearman correlation among the positive cells of each type and AUROC measures positive against negative cells. Both are averaged with weights proportional to the number of positive cells. A prediction that is constant among the positive cells of a type contributes 0 to G there:
 <div class="tex eq" data-tex="G_p=\sum_{k\in K_p}\frac{n^{+}_{k}}{N^{+}_{p}}\,\rho_s\big(\hat y_{p},\,y_{p}\mid k,\ \text{positive}\big),\qquad \mathrm{AUROC}_p=\sum_{k\in K_p}\frac{n^{+}_{k}}{N^{+}_{p}}\,\mathrm{AUROC}\big(\hat y_{p},\,\text{positive}\mid k\big)">G_p = Σ_k (n+_k / N+_p) ρ_s(ŷ_p, y_p | k, positive); AUROC_p = Σ_k (n+_k / N+_p) AUROC(ŷ_p, positive | k)</div></li>
 <li>The score <span class="tex" data-tex="S\in[0,1]">S in [0, 1]</span> depends only on how the predictions rank cells within one protein, so any strictly increasing transformation leaves it unchanged. The reward follows from it:
 <div class="tex eq" data-tex="S=0.5\cdot\tfrac13\sum_{p}\max(G_p,0)+0.5\cdot\tfrac13\sum_{p}\max\!\big(2(\mathrm{AUROC}_p-0.5),0\big),\qquad R=\begin{cases}S & S>0.2106\\ 0 & \text{otherwise}\end{cases}">S = 0.5 × mean max(G, 0) + 0.5 × mean max(2(AUROC − 0.5), 0); reward R = S if S &gt; 0.2106, else 0</div></li>
-<li>The gate comes from the cell-type baseline, which returns the mean training protein of each cell's RNA cluster. It scored 0.119 to 0.2105 across 16 clustering seeds. We took the highest value and rounded up, so none of those seeds passes.</li>
+<li>The gate comes from the cell-type baseline, which returns the mean training protein of each cell's RNA cluster. It scored 0.119 to 0.2105 across 16 clustering seeds. The highest value was taken and rounded up, so none of those seeds passes.</li>
 </ul>
 </div></details>
 <details><summary>How stable are the numbers?</summary><div>
 <ul>
 <li>Reference model B1: three verifier runs with different random transforms returned the same score, 0.4106. Three training seeds gave 0.410 to 0.415, and a block bootstrap over 471 spatial blocks gives a standard deviation of 0.0075.</li>
 <li>Cell-type baseline: its score moves by about 0.09 with the clustering seed, which is why the gate is set from the best of 16 seeds.</li>
-<li>Reproducibility of the level: we split each cell's pixels into two interleaved halves on a grid of 4-pixel blocks, called cells positive on one half and compared the level with the other half. Spearman among positive cells: PD-1 0.76, LAG-3 0.99, VISTA 0.98. The halves share optical blur, so these values are at the high end.</li>
+<li>Reproducibility of the level: each cell's pixels were split into two interleaved halves on a grid of 4-pixel blocks, cells were called positive on one half, and the level was compared with the other half. Spearman among positive cells: PD-1 0.76, LAG-3 0.99, VISTA 0.98. The halves share optical blur, so these values are at the high end.</li>
 <li>Checks on the positive calls: the local background correction removes region-scale variation among negative cells (5 to 14% of their variance before, at most 1.1% after). In the expressing cell types, cells with a brighter positive neighbour stay positive on their far side about as often as for a control protein, so signal crossing between touching cells explains about 1% of the positive cells.</li>
 </ul>
 </div></details>
@@ -304,7 +304,7 @@ function draw(){
  const def=Math.abs(w-W0)<1e-9&&pi<0;
  const yw=+document.getElementById("yw").value,ya=+document.getElementById("ya").value;
  const ys=w*yw+(1-w)*Math.max(2*(ya-.5),0);
- const rows=[...D.slice(0,3),{k:"you",n:"Your submission",s:ys},D[3]];
+ const rows=[...D.slice(0,3),{k:"you",n:"Hypothetical submission",s:ys},D[3]];
  bars.innerHTML=rows.map(d=>{const s=d.s??S(d,w,pi);return `<div class="row ${d.k}"><span class="nm">${d.n}</span><div class="track"><div class="fill" style="width:${Math.min(s/MAX,1)*100}%"></div>${def&&d.k!=="ceil"?`<div class="gate" style="left:${GATE/MAX*100}%">${d.k==="same"?"<i>gate 0.2106</i>":""}</div>`:""}</div><span class="v">${s.toFixed(3)}</span></div>`}).join("");
  wv.textContent=w.toFixed(2);
  document.getElementById("ywv").textContent=yw.toFixed(2);document.getElementById("yav").textContent=ya.toFixed(2);

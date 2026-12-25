@@ -124,7 +124,7 @@ footer .brand span{font-size:17px}
 <div class="btns"><a class="btn pri" href="#genes">Explore genes</a><a class="btn" href="#verifier">How it is verified</a></div>
 </div>
 <figure class="plate">
-<canvas id="he" role="img" aria-label="Drawn tissue patch on a grid of 50 micrometre tiles. Switch between the H&amp;E stain, a measured CXCL9 map and two predicted maps; the correlation with the measured map updates."></canvas>
+<canvas id="he" role="img" aria-label="Drawn tissue patch on a grid of 50 micrometre tiles. The buttons switch between the H&amp;E stain, a measured CXCL9 map and two predicted maps; the correlation with the measured map updates."></canvas>
 <div class="rr"><span class="seg" role="group" aria-label="Tissue view" id="views">
 <button data-v="he" aria-pressed="true">H&amp;E</button><button data-v="truth" aria-pressed="false">Measured CXCL9</button><button data-v="img" aria-pressed="false">Image model</button><button data-v="cells" aria-pressed="false">Cell count only</button></span>
 <span><strong id="rv">–</strong> <span class="note" id="rl"></span></span></div>
@@ -157,8 +157,8 @@ footer .brand span{font-size:17px}
 <section class="band" id="scores" style="background:var(--sheet);border-block:1px solid var(--rule)"><div class="wrap two">
 <div>
 <span class="eyebrow">Score</span>
-<h2>Counting cells gets you <em>to the gate, not past it.</em></h2>
-<p>Tiles with more cells tend to carry more transcripts of almost any gene, so predicting log(1 + cell count) for every gene already scores 0.1944. The gate sits just above it. Try a submission by setting its mean correlation in each hidden section.</p>
+<h2>Counting cells reaches the gate, <em>not past it.</em></h2>
+<p>Tiles with more cells tend to carry more transcripts of almost any gene, so predicting log(1 + cell count) for every gene already scores 0.1944. The gate sits just above it. The sliders set the mean correlation of a hypothetical submission in each hidden section.</p>
 <div class="tex eq" data-tex="S=\frac{1}{2}\sum_{s}\frac{1}{40}\sum_{g}r_{s,g},\qquad R=\begin{cases}S & S>0.1945\\ 0 & \text{otherwise}\end{cases}">S = mean over 2 sections and 40 genes of the Pearson r; reward R = S if S &gt; 0.1945, else 0</div>
 <div class="ctl">
 <div><label for="yc">Mean <span class="tex" data-tex="r">r</span>, section A: <span id="ycv"></span></label><input type="range" id="yc" min="0" max="0.8" step="0.01" value="0.40"></div>
@@ -195,7 +195,7 @@ footer .brand span{font-size:17px}
 </div></details>
 <details><summary>How is the score calculated?</summary><div>
 <ul>
-<li>Each hidden tile covers 50 × 50 µm. Its count is the sum over the cells whose centroids fall inside it, and the target is log(1 + count). We score tiles with at least 5 cells, which keeps about 92% of them.</li>
+<li>Each hidden tile covers 50 × 50 µm. Its count is the sum over the cells whose centroids fall inside it, and the target is log(1 + count). Tiles with at least 5 cells are scored, which keeps about 92% of them.</li>
 <li>For each section <span class="tex" data-tex="s">s</span> and gene <span class="tex" data-tex="g">g</span>, <span class="tex" data-tex="r_{s,g}">r</span> is the Pearson correlation between predicted and measured values across tiles. A gene with constant predictions counts as 0.
 <div class="tex eq" data-tex="r_{s,g}=\operatorname{corr}\big(\hat y_{s,g},\;\log(1+c_{s,g})\big)\ \text{over tiles with}\ n_{\text{cells}}\ge 5">r = Pearson correlation of prediction and log(1 + count) over tiles with at least 5 cells</div></li>
 <li>S is the mean of <span class="tex" data-tex="r_{s,g}">r</span> over 40 genes and 2 sections. It is at most 1, and close to 0 or slightly negative for a predictor without signal.</li>
@@ -213,7 +213,7 @@ footer .brand span{font-size:17px}
 <details><summary>What remains unproven?</summary><div>
 <ul>
 <li>There are two hidden sections, one patient each. The ranking is reliable across tiles and genes, less so across patients.</li>
-<li>No replicate section exists, so we cannot say how high a perfect model could score.</li>
+<li>No replicate section exists, so it is not known how high a perfect model could score.</li>
 </ul>
 </div></details>
 <details><summary>Related work and its shortcomings</summary><div>
@@ -270,7 +270,7 @@ const yc=document.getElementById("yc"),yb=document.getElementById("yb");
 function score(){
  const c=+yc.value,b=+yb.value,s=(c+b)/2;
  document.getElementById("ycv").textContent=c.toFixed(2);document.getElementById("ybv").textContent=b.toFixed(2);
- const R=[{k:"b0",n:"Cell count only (B0)",s:.1944},{k:"b1",n:"Frozen encoder + ridge (B1)",s:.3387},{k:"you",n:"Your submission",s}];
+ const R=[{k:"b0",n:"Cell count only (B0)",s:.1944},{k:"b1",n:"Frozen encoder + ridge (B1)",s:.3387},{k:"you",n:"Hypothetical submission",s}];
  document.getElementById("bars").innerHTML=R.map((d,i)=>`<div class="row ${d.k}"><span>${d.n}</span><div class="track"><div class="fill" style="width:${d.s/MAX*100}%"></div><div class="gate" style="left:${GATE/MAX*100}%">${i===0?"<i>gate 0.1945</i>":""}</div></div><span class="v">${d.s.toFixed(3)}</span></div>`).join("");
  document.getElementById("verdict").textContent=s>GATE?`S = ${s.toFixed(3)} clears the gate, so the reward is ${s.toFixed(3)}; that is ${s>=.3387?(s-.3387).toFixed(3)+" above":(.3387-s).toFixed(3)+" below"} the reference model.`:`S = ${s.toFixed(3)} does not clear the gate, so the reward is 0.`;
 }

@@ -119,7 +119,7 @@ footer .brand span{font-size:17px}
 <div class="hero">
 <div>
 <span class="eyebrow">Open question · Design · Biology</span>
-<h1>Pick 100 genes <em>for a brain you never see.</em></h1>
+<h1>Pick 100 genes <em>for a brain never seen.</em></h1>
 <p class="lead">Can an agent design a 100-gene in situ panel that resolves the cell states of a human hippocampus, working only from whole-transcriptome sections of other tissues and from what it knows about the brain?</p>
 <p>A targeted panel has to be fixed before the first section is run, and every published design method assumes a matched single-cell atlas of the target tissue. Without one, labs fall back on literature markers. Here a list of textbook brain markers resolves fewer cell states than a panel built from nothing but the tissue's gene abundance, and both fall well short of a panel chosen with the section in hand.</p>
 <div class="btns"><a class="btn pri" href="#panels">Compare panels</a><a class="btn" href="#verifier">How it is verified</a></div>
@@ -146,7 +146,7 @@ footer .brand span{font-size:17px}
 <h2>Textbook markers pass. <em>Abundance alone does better.</em></h2>
 <p>Each row is a panel scored on the hidden hippocampus section under the task's rules. Every simple rule that picks genes by their abundance in the training tissues lands below the gate. A hundred textbook brain markers pass it. They do not reach what the abundance of genes in the hippocampus itself would give, and a panel chosen with the hidden section in hand is far ahead.</p>
 <div class="ctl">
-<div><label for="ys">Try a panel: S = <span id="ysv">0.70</span></label>
+<div><label for="ys">Hypothetical panel: S = <span id="ysv">0.70</span></label>
 <input type="range" id="ys" min="0.3" max="0.9" step="0.005" value="0.7">
 <div class="rng"><span>0.30</span><span>0.90</span></div>
 <p class="you-out" id="yout"></p></div>
@@ -273,7 +273,7 @@ const bars=document.getElementById("bars"),ys=document.getElementById("ys");
 const f3=v=>v.toFixed(3);
 function draw(){
  const y=+ys.value;
- const rows=[...ROWS.slice(0,4),{k:"you",n:"Your panel",d:"set with the slider",s100:y},...ROWS.slice(4)];
+ const rows=[...ROWS.slice(0,4),{k:"you",n:"Hypothetical panel",d:"set with the slider",s100:y},...ROWS.slice(4)];
  bars.innerHTML=rows.map((r,i)=>{const s=r["s"+K];
   const rg=Array.isArray(s),a=rg?X(s[0]):0,b=rg?X(s[1]):X(s);
   const gate=`<div class="gate" style="left:${X(GATE)}%">${i===0?"<i>gate 0.65</i>":""}</div><div class="gate adv" style="left:${X(ADV)}%">${i===0?"<i>advance 0.77</i>":""}</div>`;
