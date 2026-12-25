@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Gene panel for unseen tissue</title>
-<meta name="claude:search" content="An interactive explainer for an open benchmark question: choosing 100 genes for an in situ panel so that the cell states of a human hippocampus section are resolved, without ever seeing brain data. A drawn hippocampus switches between panels and shows how many cells each one misassigns, a score ladder compares simple abundance rules, textbook markers, two AI model runs and in-hand panels with the gate and the advance level, then the scoring pipeline with its crowding rule, the verifier steps, and collapsible methods, changes from the first version, limits and references. Also called a task card or benchmark one-pager.">
+<meta name="claude:search" content="An interactive explainer for an open benchmark question: choosing 100 genes for an in situ panel so that the cell states of a human hippocampus section are resolved, without ever seeing brain data. A drawn hippocampus switches between panels and shows how many cells each one misassigns, a score ladder compares simple abundance rules, textbook markers and in-hand panels with the gate and the advance level, then the scoring pipeline with its crowding rule, the verifier steps, and collapsible methods, changes from the first version, limits and references. Also called a task card or benchmark one-pager.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -144,7 +144,7 @@ footer .brand span{font-size:17px}
 <div>
 <span class="eyebrow">Panel comparison</span>
 <h2>Textbook markers pass. <em>Abundance alone does better.</em></h2>
-<p>Each row is a panel scored on the hidden hippocampus section under the task's rules. Every simple rule that picks genes by their abundance in the training tissues lands below the gate. A hundred textbook brain markers pass it, and two current AI models working in a sandbox do a little better. None of them reaches what the abundance of genes in the hippocampus itself would give, and a panel chosen with the hidden section in hand is far ahead.</p>
+<p>Each row is a panel scored on the hidden hippocampus section under the task's rules. Every simple rule that picks genes by their abundance in the training tissues lands below the gate. A hundred textbook brain markers pass it. They do not reach what the abundance of genes in the hippocampus itself would give, and a panel chosen with the hidden section in hand is far ahead.</p>
 <div class="ctl">
 <div><label for="ys">Try a panel: S = <span id="ysv">0.70</span></label>
 <input type="range" id="ys" min="0.3" max="0.9" step="0.005" value="0.7">
@@ -156,7 +156,7 @@ footer .brand span{font-size:17px}
 <div id="bars" style="padding-top:14px"></div>
 <p class="verdict" id="verdict"></p>
 <p class="note" id="knote"></p>
-<p class="note">Lighter bars span a range over several panels. The outlined bar and the dashed bars use the hidden section, so no agent can compute them: one ranks the hippocampus's genes by abundance with no cell-type information, the others pick genes with the section in hand and are a lower bound on what 100 genes can reach. The two AI runs worked from an earlier draft of the task statement.</p>
+<p class="note">Lighter bars span a range over several panels. The outlined bar and the dashed bars use the hidden section, so no agent can compute them: one ranks the hippocampus's genes by abundance with no cell-type information, the others pick genes with the section in hand and are a lower bound on what 100 genes can reach.</p>
 </div>
 </div></section>
 
@@ -209,7 +209,7 @@ footer .brand span{font-size:17px}
 <ul>
 <li>The crowding seed and the split seed each move a score by 0.001 to 0.002. The reference clustering moves it by 0.011 to 0.020, which is why five references are averaged.</li>
 <li>The advance level is the abundance-only control (0.744) plus three standard errors over the five references, rounded up to 0.77.</li>
-<li>The gate panel, the textbook markers, the two AI panels and the in-hand panels reproduce to four decimals in the verifier container, and 18 check submissions, valid and invalid, scored as expected there.</li>
+<li>The gate panel, the textbook markers and the in-hand panels reproduce to four decimals in the verifier container, and 18 check submissions, valid and invalid, scored as expected there.</li>
 </ul>
 </div></details>
 <details><summary>What changed from the first version?</summary><div>
@@ -228,7 +228,6 @@ footer .brand span{font-size:17px}
 <li>There is one donor and one section, so S describes a single healthy adult hippocampus.</li>
 <li>The cell states come from clustering, not from expert annotation. A panel is rewarded for reproducing the transcriptome's own structure on this platform, which is what a panel is for, but some states may still split one biological type.</li>
 <li>The crowding limit of 200 transcripts per cell is not an instrument specification. It was chosen so that neither raw abundance nor marker recall alone decides the score.</li>
-<li>The two AI runs worked from an earlier draft of the task statement, with a gate of 0.67 and no excluded genes. Their panels are valid under the final rules and were scored under them.</li>
 <li>Cells on this platform are small (about 63 µm² against 326 µm² for an earlier in situ platform on similar tissue), so fewer transcripts per cell make detection matter more than it would elsewhere.</li>
 </ul>
 </div></details>
@@ -266,8 +265,6 @@ const ROWS=[
 {k:"rg",n:"Simple abundance rules",d:"52 rules on training tissues",s100:[.514,.648]},
 {k:"b0",n:"Best abundance rule (B0)",d:"sets the gate",s100:.648},
 {k:"b1",n:"Textbook brain markers (B1)",d:"reference solution",s100:.712},
-{k:"",n:"AI model run, Opus 5.5",d:"sandboxed, 16 minutes",s100:.725},
-{k:"",n:"AI model run, Fable 5.2",d:"sandboxed, 24 minutes",s100:.740},
 {k:"full",n:"Hippocampus abundance alone",d:"uses the hidden section",s100:.744},
 {k:"ceil",n:"In hand: cluster markers",d:"chosen on the hidden section",s100:.815},
 {k:"ceil",n:"In hand: search on the score",d:"chosen on the hidden section",s100:.856}];
@@ -276,7 +273,7 @@ const bars=document.getElementById("bars"),ys=document.getElementById("ys");
 const f3=v=>v.toFixed(3);
 function draw(){
  const y=+ys.value;
- const rows=[...ROWS.slice(0,6),{k:"you",n:"Your panel",d:"set with the slider",s100:y},...ROWS.slice(6)];
+ const rows=[...ROWS.slice(0,4),{k:"you",n:"Your panel",d:"set with the slider",s100:y},...ROWS.slice(4)];
  bars.innerHTML=rows.map((r,i)=>{const s=r["s"+K];
   const rg=Array.isArray(s),a=rg?X(s[0]):0,b=rg?X(s[1]):X(s);
   const gate=`<div class="gate" style="left:${X(GATE)}%">${i===0?"<i>gate 0.65</i>":""}</div><div class="gate adv" style="left:${X(ADV)}%">${i===0?"<i>advance 0.77</i>":""}</div>`;
