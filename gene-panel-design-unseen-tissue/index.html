@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Gene panel for unseen tissue</title>
-<meta name="claude:search" content="An interactive explainer for an open benchmark question: choosing 100 genes for an in situ panel so that the cell states of a human hippocampus section are resolved, without ever seeing brain data. A drawn hippocampus switches between panels and shows how many cells each one misassigns, a score ladder compares off-the-shelf panels with the gate, then the verifier steps and collapsible methods, limits and references. Also called a task card or benchmark one-pager.">
+<meta name="claude:search" content="An interactive explainer for an open benchmark question: choosing 100 genes for an in situ panel so that the cell states of a human hippocampus section are resolved, without ever seeing brain data. A drawn hippocampus switches between panels and shows how many cells each one misassigns, a score ladder compares simple abundance rules, textbook markers, two AI model runs and in-hand panels with the gate and the advance level, then the scoring pipeline with its crowding rule, the verifier steps, and collapsible methods, changes from the first version, limits and references. Also called a task card or benchmark one-pager.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -79,6 +79,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--accent)}
 .row.na{opacity:.45}
 .gate{position:absolute;top:-6px;bottom:-6px;width:0;border-left:2px solid var(--mark)}
 .gate i{position:absolute;top:-21px;left:4px;font:500 12px var(--mono);color:var(--mark);white-space:nowrap;font-style:normal}
+.gate:not(.adv) i{left:auto;right:5px}.gate.adv{border-left-color:var(--accent);border-left-style:dashed}.gate.adv i{color:var(--accent-ink)}
 .verdict{font:400 22px/1.3 var(--serif);margin-top:18px}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
 .steps .card p{font-size:15px;color:var(--muted);margin:0}
@@ -120,7 +121,7 @@ footer .brand span{font-size:17px}
 <span class="eyebrow">Open question · Design · Biology</span>
 <h1>Pick 100 genes <em>for a brain you never see.</em></h1>
 <p class="lead">Can an agent design a 100-gene in situ panel that resolves the cell states of a human hippocampus, working only from whole-transcriptome sections of other tissues and from what it knows about the brain?</p>
-<p>A targeted panel has to be fixed before the first section is run, and every published design method assumes a matched single-cell atlas of the target tissue. Without one, labs fall back on literature markers or a vendor's brain panel. Cut to 100 genes, the vendor panel does barely better than simply taking the 100 most abundant genes.</p>
+<p>A targeted panel has to be fixed before the first section is run, and every published design method assumes a matched single-cell atlas of the target tissue. Without one, labs fall back on literature markers. Here a list of textbook brain markers resolves fewer cell states than a panel built from nothing but the tissue's gene abundance, and both fall well short of a panel chosen with the section in hand.</p>
 <div class="btns"><a class="btn pri" href="#panels">Compare panels</a><a class="btn" href="#verifier">How it is verified</a></div>
 </div>
 <figure class="plate">
@@ -132,9 +133,9 @@ footer .brand span{font-size:17px}
 </div>
 <div class="figs">
 <div><strong>200,000</strong><span>training cells from five non-brain sections, each with whole-transcriptome counts</span></div>
-<div><strong>18,027</strong><span>genes the panel can be chosen from</span></div>
-<div><strong>28</strong><span>cell states in the hidden hippocampus section of 40,000 cells</span></div>
-<div><strong>0.60</strong><span>the score a panel has to beat; above it, the reward is S</span></div>
+<div><strong>17,827</strong><span>genes the panel can be chosen from</span></div>
+<div><strong>19–21</strong><span>cell states in each of five reference clusterings of 32,940 hidden cells</span></div>
+<div><strong>0.65</strong><span>the score a panel has to beat; above it, the reward is S</span></div>
 </div>
 </div></section>
 </div>
@@ -142,14 +143,12 @@ footer .brand span{font-size:17px}
 <section class="band" id="panels" style="background:var(--sheet);border-block:1px solid var(--rule)"><div class="wrap two">
 <div>
 <span class="eyebrow">Panel comparison</span>
-<h2>Vendor panels cut to 100 genes <em>barely beat abundance.</em></h2>
-<p>Each row is a panel scored on the hidden hippocampus section. The data-driven tools that use only the training tissues land below the gate. Commercial brain panels, cut to 100 of their genes, scatter around it. A hundred textbook brain markers do clearly better, but still leave a large gap to the 100 genes chosen with the hidden section in hand.</p>
+<h2>Textbook markers pass. <em>Abundance alone does better.</em></h2>
+<p>Each row is a panel scored on the hidden hippocampus section under the task's rules. Every simple rule that picks genes by their abundance in the training tissues lands below the gate. A hundred textbook brain markers pass it, and two current AI models working in a sandbox do a little better. None of them reaches what the abundance of genes in the hippocampus itself would give, and a panel chosen with the hidden section in hand is far ahead.</p>
 <div class="ctl">
-<div><label id="klab">Panel size</label>
-<div class="seg" role="group" aria-labelledby="klab" id="kb" style="margin-top:8px"><button data-k="100" aria-pressed="true">100 genes (the task)</button><button data-k="50" aria-pressed="false">50 genes</button></div></div>
-<div><label for="ys">Try a panel: S = <span id="ysv">0.65</span></label>
-<input type="range" id="ys" min="0.3" max="0.85" step="0.005" value="0.65">
-<div class="rng"><span>0.30</span><span>0.85</span></div>
+<div><label for="ys">Try a panel: S = <span id="ysv">0.70</span></label>
+<input type="range" id="ys" min="0.3" max="0.9" step="0.005" value="0.7">
+<div class="rng"><span>0.30</span><span>0.90</span></div>
 <p class="you-out" id="yout"></p></div>
 </div>
 </div>
@@ -157,23 +156,23 @@ footer .brand span{font-size:17px}
 <div id="bars" style="padding-top:14px"></div>
 <p class="verdict" id="verdict"></p>
 <p class="note" id="knote"></p>
-<p class="note">Lighter bars span the range over several subsets or random draws. Outlined bars are full commercial panels with 263 and 313 genes, shown for scale; they are not valid submissions. The oracle picks markers on the hidden section itself, so it is a lower bound on what 100 genes can reach, not a target.</p>
+<p class="note">Lighter bars span a range over several panels. The outlined bar and the dashed bars use the hidden section, so no agent can compute them: one ranks the hippocampus's genes by abundance with no cell-type information, the others pick genes with the section in hand and are a lower bound on what 100 genes can reach. The two AI runs worked from an earlier draft of the task statement.</p>
 </div>
 </div></section>
 
 <section class="band" id="scoring"><div class="wrap">
 <span class="eyebrow">Scoring</span>
 <h2>The panel is scored <em>by what it can tell apart.</em></h2>
-<p>The agent hands in a list of gene names, nothing more. The verifier keeps only those genes from the hidden section's raw counts and asks how well a simple nearest-neighbour vote in that reduced space recovers 28 cell states that were defined once from the whole transcriptome and then frozen.</p>
+<p>The agent hands in a list of gene names, nothing more. The verifier keeps only those genes from the hidden section's raw counts and asks how well a simple nearest-neighbour vote in that reduced space recovers cell states that were defined from the whole transcriptome and then frozen.</p>
 <div class="pipe">
-<div><b>Keep 100 genes</b>Raw counts of the panel genes for all 40,000 hidden cells.</div>
-<div><b>Transform</b>log(1 + count), each gene scaled to unit variance.</div>
-<div><b>Compress</b>PCA to 30 components, fitted on all cells without labels.</div>
+<div><b>Keep 100 genes</b>Raw counts of the panel genes for the 32,940 scored hidden cells.</div>
+<div><b>Crowd</b>A cell cannot show unlimited molecules: if it holds more than 200 panel transcripts, 200 are kept at random.</div>
+<div><b>Transform</b>log(1 + count), each gene scaled to unit variance, then PCA to 30 components without labels.</div>
 <div><b>Vote</b>Each cell takes the majority state of its 15 nearest neighbours in the other half of the cells.</div>
-<div><b>Score</b>Balanced accuracy over the 28 states, averaged over both halves and four random splits.</div>
+<div><b>Score</b>Balanced accuracy over the states, averaged over both halves, four random splits and five reference clusterings.</div>
 </div>
-<div class="tex eq" data-tex="S=\frac{1}{4}\sum_{s=0}^{3}\frac{1}{2}\sum_{h=1}^{2}\mathrm{BA}\big(\hat c^{\,(s,h)},\,c\big),\qquad R=\begin{cases}S & \text{100 valid genes and } S>0.60\\ 0 & \text{otherwise}\end{cases}" style="margin-top:18px">S = mean over 4 splits and 2 halves of the balanced accuracy; reward R = S if the panel is valid and S &gt; 0.60, else 0</div>
-<p class="note">Balanced accuracy weights every cell state equally, so a panel cannot score by resolving only the abundant neurons and glia. The smallest state has 128 cells, the largest 2,770.</p>
+<div class="tex eq" data-tex="S=\frac{1}{5}\sum_{r=1}^{5}\frac{1}{4}\sum_{s=0}^{3}\frac{1}{2}\sum_{h=1}^{2}\mathrm{BA}\big(\hat c^{\,(s,h)},\,c_r\big),\qquad R=\begin{cases}S & \text{100 valid genes and } S>0.65\\ 0 & \text{otherwise}\end{cases}" style="margin-top:18px">S = mean over 5 references, 4 splits and 2 halves of the balanced accuracy; reward R = S if the panel is valid and S &gt; 0.65, else 0</div>
+<p class="note">Balanced accuracy weights every cell state equally, so a panel cannot score by resolving only the abundant neurons and glia. The smallest state has 203 cells, the largest 6,231. Because of the crowding step, a panel of very abundant genes loses part of its signal.</p>
 </div></section>
 
 <section class="band" id="verifier" style="background:var(--sheet);border-top:1px solid var(--rule)"><div class="wrap">
@@ -182,9 +181,9 @@ footer .brand span{font-size:17px}
 <p>Because the submission is only a gene list, it cannot carry the test data. A separate verifier without network access recomputes the score from that list with frozen code.</p>
 <div class="steps">
 <div class="card"><span class="num">01 / 04</span><h3>Learn</h3><p>Five whole-transcriptome in situ sections from the same platform: non-diseased kidney, cervical and breast cancer (FFPE), colorectal and breast cancer (fresh frozen), 40,000 cells each, with the scorer to run on them.</p></div>
-<div class="card"><span class="num">02 / 04</span><h3>Submit</h3><p><code>panel.txt</code> with exactly 100 distinct genes from the 18,027-gene list, and a short <code>METHOD.md</code>. The agent has 4 hours, 4 CPUs, 16 GB and no internet.</p></div>
-<div class="card"><span class="num">03 / 04</span><h3>Recompute</h3><p>The verifier checks the list, then scores it on the hidden 40,000-cell hippocampus section against its frozen 28 states, single-threaded and deterministic to 0.0001.</p></div>
-<div class="card"><span class="num">04 / 04</span><h3>Reward</h3><p>The reward is S when S exceeds 0.60 and zero otherwise; passing panels are ranked. The gate is the 100 most abundant training genes (0.597), rounded up.</p></div>
+<div class="card"><span class="num">02 / 04</span><h3>Submit</h3><p><code>panel.txt</code> with exactly 100 distinct genes from the 17,827 selectable genes, and a short <code>METHOD.md</code>. The agent has 4 hours, 4 CPUs, 16 GB and no internet.</p></div>
+<div class="card"><span class="num">03 / 04</span><h3>Recompute</h3><p>The verifier checks the list, then scores it on the hidden hippocampus section against five frozen reference clusterings, single-threaded and with fixed random seeds.</p></div>
+<div class="card"><span class="num">04 / 04</span><h3>Reward</h3><p>The reward is S when S exceeds 0.65 and zero otherwise; passing panels are ranked. The gate is the best of 52 simple abundance rules on the training tissues (0.648), rounded up.</p></div>
 </div>
 </div></section>
 
@@ -198,23 +197,38 @@ footer .brand span{font-size:17px}
 </div></details>
 <details><summary>How were the reference states made?</summary><div>
 <ul>
-<li>40,000 cells were sampled from the hidden section, keeping cells with at least 50 transcripts.</li>
-<li>Counts were library-normalised and log-transformed, reduced by truncated SVD to 50 components, connected in a 15-nearest-neighbour graph and clustered with Leiden at resolution 1.0. This gave 28 states.</li>
-<li>The labels were computed once and frozen: re-running the clustering moves panel scores by 0.02 to 0.04, so every panel is scored against the same stored labels.</li>
+<li>40,000 cells were sampled from the hidden section. The 32,940 with at least 1,500 transcripts are scored.</li>
+<li>Each scored cell was thinned at random to exactly 1,500 transcripts, so that states are not defined by how many transcripts a cell happens to have.</li>
+<li>200 genes are left out of the clustering, and cannot be chosen for a panel. In the training tissues their level follows how much of a cell is nucleus, inside a cell type, so they report on segmentation and not on cell state.</li>
+<li>The rest was library-normalised and log-transformed, reduced by truncated SVD to 50 components, connected in a 15-nearest-neighbour graph and clustered with Leiden at resolution 1.0. Clusters under 200 cells were merged into their most similar neighbour.</li>
+<li>This was done five times with different random seeds, giving 19 to 21 states each time. All five label sets are frozen and the score is their mean.</li>
 <li>The same recipe is shipped as a function, so an agent can build matching states on any training section and score its own candidates there.</li>
 </ul>
 </div></details>
 <details><summary>How stable are the numbers?</summary><div>
 <ul>
-<li>Repeat runs and different thread settings agree to 0.0001. Across the four random splits, a panel's score moves by at most 0.008.</li>
-<li>The abundance baseline scores 0.595 to 0.599 across splits and picks the same genes whether 9,000 or 40,000 cells per training section are used. The gate sits above all four splits.</li>
-<li>The abundance baseline, the textbook markers and the oracle reproduce to six decimals in the verifier container, and 16 check submissions, valid and invalid, scored as expected there.</li>
+<li>The crowding seed and the split seed each move a score by 0.001 to 0.002. The reference clustering moves it by 0.011 to 0.020, which is why five references are averaged.</li>
+<li>The advance level is the abundance-only control (0.744) plus three standard errors over the five references, rounded up to 0.77.</li>
+<li>The gate panel, the textbook markers, the two AI panels and the in-hand panels reproduce to four decimals in the verifier container, and 18 check submissions, valid and invalid, scored as expected there.</li>
+</ul>
+</div></details>
+<details><summary>What changed from the first version?</summary><div>
+<p>The first version of this question, dated 15 December 2026, scored panels against 28 clusters of the raw transcriptome with a gate of 0.60. A review found problems, and this version replaces it.</p>
+<ul>
+<li>The gate sat just above one trivial panel, and other equally trivial panels passed it. The gate is now the best of 52 simple abundance rules.</li>
+<li>Nothing limited how abundant the chosen genes were. The hippocampus's 100 most abundant genes, picked with no cell-type information, scored above the textbook markers. Each cell's panel transcripts are now limited to 200.</li>
+<li>Several of the 28 clusters were transcript-count strata of one cell type. The reference is now built after thinning every cell to the same number of transcripts.</li>
+<li>Rerunning the clustering changed which panels passed. The score now averages five frozen clusterings.</li>
+<li>Genes that track how much of a cell is nucleus earned a little without saying anything about cell state. The 200 strongest are now excluded.</li>
+<li>The statement named only the gate. It now names the level that counts as an advance.</li>
 </ul>
 </div></details>
 <details><summary>What remains unproven?</summary><div>
 <ul>
 <li>There is one donor and one section, so S describes a single healthy adult hippocampus.</li>
-<li>The cell states come from clustering, not from expert annotation. A panel is rewarded for reproducing the transcriptome's own structure on this platform, which is what a panel is for, but some of the 28 states may split one biological type.</li>
+<li>The cell states come from clustering, not from expert annotation. A panel is rewarded for reproducing the transcriptome's own structure on this platform, which is what a panel is for, but some states may still split one biological type.</li>
+<li>The crowding limit of 200 transcripts per cell is not an instrument specification. It was chosen so that neither raw abundance nor marker recall alone decides the score.</li>
+<li>The two AI runs worked from an earlier draft of the task statement, with a gate of 0.67 and no excluded genes. Their panels are valid under the final rules and were scored under them.</li>
 <li>Cells on this platform are small (about 63 µm² against 326 µm² for an earlier in situ platform on similar tissue), so fewer transcripts per cell make detection matter more than it would elsewhere.</li>
 </ul>
 </div></details>
@@ -222,20 +236,17 @@ footer .brand span{font-size:17px}
 <div class="scroll"><table class="stack">
 <thead><tr><th>Work</th><th>Result</th><th>Shortcoming</th></tr></thead>
 <tbody>
-<tr><td>Spapros (Kuemmerle et al. 2024)</td><td>Panels that balance cell-type classification and variation recovery</td><td>Needs a single-cell reference of the target tissue; run on the training tissues it scores 0.555 here</td></tr>
+<tr><td>Spapros (Kuemmerle et al. 2024)</td><td>Panels that balance cell-type classification and variation recovery</td><td>Needs a single-cell reference of the target tissue; run on the training tissues it stayed below the simplest abundance rule</td></tr>
 <tr><td>PERSIST (Covert et al. 2023)</td><td>Deep-learning gene selection for spatial transcriptomics</td><td>Also selects from a matched reference; no transfer to an unseen tissue</td></tr>
-<tr><td>Vendor pre-designed brain panel</td><td>265 genes curated for brain cell types</td><td>Cut to 100 genes: 0.581 to 0.621, around the abundance baseline</td></tr>
-<tr><td>Hippocampus custom panel (Dumitru et al. 2025)</td><td>316 genes designed for adult human hippocampus</td><td>Cut to 100 genes: 0.568 to 0.597; the full panel still trails the 100-gene oracle</td></tr>
+<tr><td>Textbook markers</td><td>What labs fall back on without a reference</td><td>0.712 here: below what the tissue's own gene abundance gives (0.744)</td></tr>
 </tbody></table></div>
 </div></details>
 <details><summary>Data and sources</summary><div>
-<p>Version of 15 December 2026. Every score on this page comes from the frozen scorer on the hidden section; the hippocampus drawing is schematic and its misassigned cells are illustrative.</p>
+<p>Version 2 of 25 December 2026; the first version was dated 15 December 2026. Every score on this page comes from the frozen scorer on the hidden section; the hippocampus drawing is schematic and its misassigned cells are illustrative.</p>
 <ul>
 <li>Training sections: whole-transcriptome in situ data (Atera) for non-diseased kidney, cervical cancer and breast cancer (FFPE) and colorectal and breast cancer (fresh frozen) · 10x Genomics, CC BY 4.0</li>
 <li>Spapros: probe set selection for targeted spatial transcriptomics · Kuemmerle et al., Nature Methods, 2024</li>
 <li>PERSIST: predictive and robust gene selection for spatial transcriptomics · Covert et al., Nature Communications, 2023</li>
-<li><a href="https://zenodo.org/records/14879552">Adult human hippocampus in situ dataset with a 316-gene panel</a> · Zenodo 14879552, CC BY 4.0</li>
-<li>Xenium Human Brain Gene Expression Panel, pre-designed gene list · 10x Genomics</li>
 </ul>
 <p class="note">The hidden section is a public healthy adult hippocampus section from the same platform. It is not linked here, and the agent works without internet access.</p>
 </div></details>
@@ -243,43 +254,39 @@ footer .brand span{font-size:17px}
 
 <footer class="band"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between">
 <span class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="16" cy="16" r="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="27.5" cy="16" r="2.6" fill="#2D48C8"/></svg><span>Science’s <em>Last Exam</em></span></span>
-<span>Gene panel design v2026-12-15 · Open question</span><button id="share" type="button">Copy link</button></div></footer>
+<span>Gene panel design v2026-12-25 · Open question</span><button id="share" type="button">Copy link</button></div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script>
 {
-const GATE=.60,LO=.25,HI=.85;
+const GATE=.65,ADV=.77,LO=.25,HI=.9;
 const X=v=>Math.max(0,Math.min(1,(v-LO)/(HI-LO)))*100;
 const ROWS=[
-{k:"rg",n:"Random expressed genes",d:"5 draws",s100:[.381,.428],s50:[.282,.323]},
-{k:"",n:"Highly variable genes",d:"training tissues",s100:.512,s50:.394},
-{k:"",n:"Spapros 0.1.6",d:"training tissues",s100:.555,s50:.422},
-{k:"",n:"Training cluster markers",d:"Wilcoxon",s100:.587,s50:.501},
-{k:"rg",n:"Hippocampus panel, cut",d:"4 subsets of 313 genes",s100:[.568,.597]},
-{k:"b0",n:"Most abundant genes (B0)",d:"sets the gate",s100:.597,s50:.544},
-{k:"rg",n:"Vendor brain panel, cut",d:"8 subsets of 263 genes",s100:[.581,.621]},
-{k:"b1",n:"Textbook brain markers (B1)",d:"reference solution",s100:.671},
-{k:"full",n:"Full vendor brain panel",d:"263 genes, not valid",s100:.709},
-{k:"full",n:"Full hippocampus panel",d:"313 genes, not valid",s100:.729},
-{k:"ceil",n:"Oracle",d:"chosen on the hidden section",s100:.789,s50:.755}];
+{k:"rg",n:"Random expressed genes",d:"5 draws",s100:[.394,.471]},
+{k:"rg",n:"Simple abundance rules",d:"52 rules on training tissues",s100:[.514,.648]},
+{k:"b0",n:"Best abundance rule (B0)",d:"sets the gate",s100:.648},
+{k:"b1",n:"Textbook brain markers (B1)",d:"reference solution",s100:.712},
+{k:"",n:"AI model run, Opus 5.5",d:"sandboxed, 16 minutes",s100:.725},
+{k:"",n:"AI model run, Fable 5.2",d:"sandboxed, 24 minutes",s100:.740},
+{k:"full",n:"Hippocampus abundance alone",d:"uses the hidden section",s100:.744},
+{k:"ceil",n:"In hand: cluster markers",d:"chosen on the hidden section",s100:.815},
+{k:"ceil",n:"In hand: search on the score",d:"chosen on the hidden section",s100:.856}];
 let K=100;
 const bars=document.getElementById("bars"),ys=document.getElementById("ys");
 const f3=v=>v.toFixed(3);
 function draw(){
  const y=+ys.value;
- const rows=[...ROWS.slice(0,8),{k:"you",n:"Your panel",d:"set with the slider",s100:y,s50:y},...ROWS.slice(8)];
+ const rows=[...ROWS.slice(0,6),{k:"you",n:"Your panel",d:"set with the slider",s100:y},...ROWS.slice(6)];
  bars.innerHTML=rows.map((r,i)=>{const s=r["s"+K];
-  if(s===undefined)return `<div class="row na"><span class="nm">${r.n}<small>${r.d}</small></span><div class="track"></div><span class="v">not run</span></div>`;
   const rg=Array.isArray(s),a=rg?X(s[0]):0,b=rg?X(s[1]):X(s);
-  const gate=K===100?`<div class="gate" style="left:${X(GATE)}%">${i===0?"<i>gate 0.60</i>":""}</div>`:"";
+  const gate=`<div class="gate" style="left:${X(GATE)}%">${i===0?"<i>gate 0.65</i>":""}</div><div class="gate adv" style="left:${X(ADV)}%">${i===0?"<i>advance 0.77</i>":""}</div>`;
   return `<div class="row ${r.k}"><span class="nm">${r.n}<small>${r.d}</small></span><div class="track"><div class="fill" style="left:${rg?a:0}%;width:${rg?Math.max(b-a,1.2):b}%"></div>${gate}</div><span class="v">${rg?s[0].toFixed(3)+"–"+s[1].toFixed(3):f3(s)}</span></div>`}).join("");
  document.getElementById("ysv").textContent=y.toFixed(3);
- const pass=y>GATE,b1=.671,orc=.789;
- document.getElementById("yout").textContent=`${pass?"Above the gate, so the reward is "+f3(y):"At or below the gate, so the reward is 0"}. ${y>b1?"It beats the textbook markers by "+f3(y-b1)+", closing "+Math.round((y-b1)/(orc-b1)*100)+"% of their gap to the oracle.":"It sits "+f3(b1-y)+" below the textbook markers."}`;
- document.getElementById("verdict").textContent=K===100?"Textbook markers clear the gate by 0.071 but cover only 39% of the distance from the abundance baseline to the oracle.":"At 50 genes every data-driven panel falls further behind; abundance still beats the tools built for panel design.";
- document.getElementById("knote").textContent=K===100?"Scores at the task's panel size of 100 genes.":"At 50 genes only the data-driven panels and the oracle were scored, and the gate applies only to 100-gene panels.";
+ const pass=y>GATE,b1=.712,ih=.856;
+ document.getElementById("yout").textContent=`${pass?"Above the gate, so the reward is "+f3(y):"At or below the gate, so the reward is 0"}. ${y>ADV?"It is "+f3(y-ADV)+" above the advance level, with "+f3(Math.max(ih-y,0))+" left to the best in-hand panel.":y>b1?"It beats the textbook markers by "+f3(y-b1)+" and is "+f3(ADV-y)+" short of the advance level.":"It sits "+f3(b1-y)+" below the textbook markers."}`;
+ document.getElementById("verdict").textContent="Textbook markers clear the gate by 0.062. The advance level sits above what the hippocampus's own gene abundance gives, and the best in-hand panel is a further 0.086 beyond it.";
+ document.getElementById("knote").textContent="Scores are means over five reference clusterings, at the task's panel size of 100 genes.";
 }
-document.getElementById("kb").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;K=+b.dataset.k;document.querySelectorAll("#kb button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
 ys.addEventListener("input",draw);
 draw();
 
@@ -302,10 +309,10 @@ for(let y=12;y<376;y+=24)for(let x=12+((y/24)%2)*12;x<592;x+=24){
 for(let y=342;y<378;y+=11)for(let x=6+((y/11)%2)*6;x<598;x+=12){const u=rnd();cells.push({x:x+(rnd()-.5)*4,y:y+(rnd()-.5)*3,r:4.2+rnd(),ty:u<.55?"ol1":u<.88?"ol2":"opc"})}
 cells.forEach(c=>{c.u=rnd();c.alt=rnd()});
 const VIEWS=[
-{k:"truth",n:"Whole transcriptome",s:1,c:"The 28 reference states come from the whole transcriptome, shown here as 12 schematic cell states."},
-{k:"b0",n:"Most abundant 100",s:.597,c:"The 100 most abundant training genes. Red rings mark cells the panel would put in the wrong state."},
-{k:"b1",n:"Textbook markers",s:.671,c:"100 canonical brain markers: fewer errors, mostly between related neuron and glia states."},
-{k:"orc",n:"Oracle",s:.789,c:"Markers picked on the hidden section itself, a reference no agent can see."}];
+{k:"truth",n:"Whole transcriptome",s:1,c:"The reference states come from the whole transcriptome, shown here as 12 schematic cell states."},
+{k:"b0",n:"Best abundance rule",s:.648,c:"The best simple abundance rule from the training tissues. Red rings mark cells the panel would put in the wrong state."},
+{k:"b1",n:"Textbook markers",s:.712,c:"100 canonical brain markers: fewer errors, mostly between related neuron and glia states."},
+{k:"orc",n:"In hand",s:.856,c:"Genes picked with the hidden section in hand, a reference no agent can see."}];
 const svg=document.getElementById("hip"),vb=document.getElementById("views");
 vb.innerHTML=VIEWS.map((v,i)=>`<button data-v="${i}" aria-pressed="${i===0}">${v.n}</button>`).join("");
 const lab=(x,y,t,w)=>`<g><rect x="${x}" y="${y-15}" width="${w}" height="22" rx="11" fill="#FFFFFF" opacity=".9"/><text x="${x+10}" y="${y}" fill="#15161B" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600">${t}</text></g>`;
@@ -315,7 +322,7 @@ function view(i){
  svg.innerHTML=`<rect width="600" height="380" fill="#F6F0F4"/><rect y="334" width="600" height="46" fill="#F1E9D2"/><path d="${caPath}" fill="none" stroke="#2D48C8" stroke-opacity=".07" stroke-width="56" stroke-linecap="round"/><path d="${dgPath}" fill="none" stroke="#2D48C8" stroke-opacity=".07" stroke-width="36" stroke-linecap="round"/>`+cells.map(c=>{const wrong=c.u<e*.95;if(wrong)bad++;const S=SIB[c.ty],ty=wrong?S[Math.floor(c.alt*S.length)]:c.ty;
   return `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="${c.r.toFixed(1)}" fill="${C[ty]}" fill-opacity=".82"${wrong?' stroke="#C73F28" stroke-width="2.2"':' stroke="#FFFFFF" stroke-width=".8"'}/>`}).join("")
   +lab(14,140,"CA1 pyramidal neurons",168)+lab(360,108,"CA3",48)+lab(470,172,"Dentate gyrus",120)+lab(20,366,"White matter: oligodendrocytes",226);
- document.getElementById("rv").textContent=i===0?"28 states":f3(v.s);
+ document.getElementById("rv").textContent=i===0?"19–21 states":f3(v.s);
  document.getElementById("rl").textContent=i===0?"reference":"balanced accuracy on the hidden section";
  document.getElementById("capt").textContent=v.c;
  vb.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));}
